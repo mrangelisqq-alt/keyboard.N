@@ -7,12 +7,15 @@
   <style>
     :root {
       --bg: #070705;
-      --case-top: #e7ebf0;
-      --case-bot: #cfd5dd;
-      --cap-light: #f3f5f8;
-      --cap-mid: #d3d8e0;
-      --cap-dark: #5e646e;
-      --cap-text: #22262d;
+      --panel: rgba(14, 13, 9, 0.92);
+      --key-bg: #12100a;
+      --key-border: rgba(255, 214, 10, 0.58);
+      --key-text: #fff7cc;
+      --key-sub: rgba(254, 240, 138, 0.65);
+      --active-bg: #fef08a;
+      --active-text: #090804;
+      --tested-bg: rgba(250, 204, 21, 0.34);
+      --tested-border: #fde047;
       --accent: #fde047;
       --accent-soft: #fef08a;
     }
@@ -30,9 +33,9 @@
       padding: 20px;
       background:
         radial-gradient(circle at 18% 15%, rgba(254, 240, 138, 0.14), transparent 36%),
-        radial-gradient(circle at 85% 80%, rgba(250, 204, 21, 0.11), transparent 42%),
+        radial-gradient(circle at 85% 80%, rgba(250, 204, 21, 0.1), transparent 42%),
         var(--bg);
-      color: var(--accent-soft);
+      color: var(--key-text);
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       overflow-x: hidden;
       position: relative;
@@ -45,24 +48,6 @@
       height: 100vh;
       pointer-events: none;
       z-index: 0;
-    }
-
-    .croc-bg {
-      position: fixed;
-      right: -30px;
-      bottom: -24px;
-      width: min(440px, 48vw);
-      height: auto;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.16;
-      filter: grayscale(1) contrast(1.25) drop-shadow(0 0 18px rgba(255, 255, 255, 0.15));
-      animation: crocDrift 9s ease-in-out infinite;
-    }
-
-    @keyframes crocDrift {
-      0%, 100% { transform: translate(0, 0) rotate(-2deg); }
-      50% { transform: translate(-18px, -10px) rotate(1.5deg); }
     }
 
     .neon-title, .topbar, .board-wrap, .log {
@@ -81,10 +66,10 @@
         90deg,
         #fef08a,
         #fde047,
-        #eab308,
+        #facc15,
         #ffffff,
         #fef9c3,
-        #facc15,
+        #eab308,
         #fef08a
       );
       background-size: 300% 100%;
@@ -103,7 +88,7 @@
     }
 
     .topbar {
-      width: min(1240px, 100%);
+      width: min(1320px, 100%);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -111,8 +96,8 @@
       gap: 12px;
       padding: 10px 16px;
       border-radius: 14px;
-      background: rgba(18, 16, 10, 0.92);
-      border: 1px solid rgba(254, 240, 138, 0.42);
+      background: rgba(18, 16, 10, 0.9);
+      border: 1px solid rgba(254, 240, 138, 0.35);
       backdrop-filter: blur(8px);
     }
 
@@ -142,8 +127,8 @@
 
     select.ctrl, button.ctrl, input[type="range"].vol {
       border-radius: 999px;
-      border: 1px solid rgba(254, 240, 138, 0.5);
-      background: rgba(250, 204, 21, 0.12);
+      border: 1px solid rgba(254, 240, 138, 0.45);
+      background: rgba(250, 204, 21, 0.09);
       color: var(--accent-soft);
       font-size: 13px;
       cursor: pointer;
@@ -154,243 +139,173 @@
     input[type="range"].vol { width: 92px; accent-color: #fde047; }
 
     .board-wrap {
-      width: min(1240px, 100%);
+      width: min(1320px, 100%);
       overflow-x: auto;
       padding: 18px;
-      border-radius: 24px;
-      background: rgba(14, 13, 9, 0.9);
-      border: 1px solid rgba(254, 240, 138, 0.35);
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.78);
+      border-radius: 22px;
+      background: var(--panel);
+      border: 1px solid rgba(254, 240, 138, 0.28);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75);
     }
 
-    .tkl-stack {
-      min-width: 1060px;
+    .keyboard {
+      position: relative;
+      min-width: 1200px;
       display: flex;
       flex-direction: column;
       gap: 10px;
+    }
+
+    /* Чёрно-белый крокодил прямо на клавиатуре */
+    .croc-on-board {
+      position: absolute;
+      left: 50%;
+      top: 56%;
+      transform: translate(-50%, -50%) rotate(-4deg);
+      width: min(740px, 68%);
+      height: auto;
+      pointer-events: none;
+      z-index: 3;
+      opacity: 0.42;
+      filter: grayscale(1) contrast(1.35) drop-shadow(0 0 10px rgba(0, 0, 0, 0.85));
     }
 
     .extra-f-row {
       display: flex;
       gap: 6px;
       align-items: center;
-      padding: 6px 10px;
+      padding: 6px 8px;
       border-radius: 14px;
-      background: rgba(250, 204, 21, 0.06);
-      border: 1px dashed rgba(254, 240, 138, 0.36);
+      background: rgba(250, 204, 21, 0.04);
+      border: 1px dashed rgba(254, 240, 138, 0.28);
     }
 
     .extra-f-label {
       font-size: 11px;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--accent);
       margin-right: 4px;
       white-space: nowrap;
     }
 
-    .extra-f-row .f-extra-btn {
-      flex: 1 1 0;
-      height: 32px;
-      border-radius: 8px;
-      border: 1px solid rgba(254, 240, 138, 0.5);
-      background: #17140d;
-      color: #fef08a;
-      font-size: 11px;
-      cursor: pointer;
+    .extra-f-row .key {
+      height: 36px;
+      border-radius: 9px;
+      font-size: 12px;
     }
 
-    .extra-f-row .f-extra-btn.tested { background: rgba(250, 204, 21, 0.28); }
-    .extra-f-row .f-extra-btn.active {
-      background: #fef08a;
-      color: #090804;
-      transform: translateY(1px);
-    }
-
-    .tkl-case {
-      padding: 14px 16px 16px;
-      border-radius: 26px;
-      background: linear-gradient(180deg, var(--case-top), var(--case-bot));
-      box-shadow:
-        inset 0 2px 3px rgba(255, 255, 255, 0.85),
-        inset 0 -4px 8px rgba(40, 46, 56, 0.28),
-        0 18px 40px rgba(0, 0, 0, 0.55);
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .tkl-top {
+    .main-grid {
       display: grid;
-      grid-template-columns: 1fr 12px 232px;
-      align-items: center;
-    }
-
-    .f-strip {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .knob-box {
-      width: 54px;
-      height: 44px;
-      border-radius: 11px;
-      background: linear-gradient(145deg, #2d3036, #141518);
-      border: 1px solid rgba(254, 240, 138, 0.55);
-      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.15), 0 4px 8px rgba(0, 0, 0, 0.35);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      margin-right: 4px;
-    }
-
-    .knob-box i {
-      display: block;
-      width: 2px;
-      height: 16px;
-      border-radius: 2px;
-      background: #fef08a;
-    }
-
-    .knob-bars {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      margin-right: 6px;
-    }
-
-    .knob-bars span {
-      width: 14px;
-      height: 2.5px;
-      border-radius: 2px;
-      background: #7c828c;
-    }
-
-    .f-gap { width: 14px; }
-
-    .tkl-body {
-      display: grid;
-      grid-template-columns: 1fr 12px 232px;
+      grid-template-columns: 1fr 12px 156px 12px 212px;
       gap: 0;
+      align-items: stretch;
     }
 
-    .alpha-rows { display: flex; flex-direction: column; gap: 7px; }
-    .alpha-row { display: flex; gap: 6px; }
-
-    .nav-area {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 7px;
-    }
-
-    .nav-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-    }
-
-    .arrow-cluster {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      grid-template-rows: repeat(2, 50px);
-      gap: 7px;
-    }
-
-    .arrow-cluster .key[data-code="ArrowUp"] { grid-column: 2; grid-row: 1; }
-    .arrow-cluster .key[data-code="ArrowLeft"] { grid-column: 1; grid-row: 2; }
-    .arrow-cluster .key[data-code="ArrowDown"] { grid-column: 2; grid-row: 2; }
-    .arrow-cluster .key[data-code="ArrowRight"] { grid-column: 3; grid-row: 2; }
+    .rows { display: flex; flex-direction: column; gap: 8px; }
+    .row { display: flex; gap: 8px; }
 
     .key {
       position: relative;
-      height: 50px;
+      z-index: 1;
+      height: 54px;
       flex: 1 1 0;
       min-width: 0;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.78);
-      background: linear-gradient(180deg, #f8fafc, var(--cap-mid));
-      color: var(--cap-text);
-      box-shadow:
-        0 4px 0 #9aa2b0,
-        0 6px 10px rgba(15, 23, 42, 0.25),
-        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      border-radius: 12px;
+      border: 1.5px solid var(--key-border);
+      background: var(--key-bg);
+      color: var(--key-text);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-size: 12px;
-      font-weight: 700;
+      font-size: 13px;
+      line-height: 1.1;
       cursor: pointer;
-      transition: transform 0.04s ease, box-shadow 0.04s ease;
-      overflow: hidden;
+      transition: transform 0.05s ease, background 0.08s ease, box-shadow 0.08s ease;
     }
 
-    .key.f-key { height: 42px; font-size: 11px; }
-    .key.shade { background: linear-gradient(180deg, #dde2ea, #b6beca); }
-    .key.dark-cap {
-      background: linear-gradient(180deg, #2b2f36, #14161a);
-      color: #fef08a;
-      border-color: rgba(254, 240, 138, 0.45);
-      box-shadow: 0 4px 0 #090a0c, 0 6px 10px rgba(0, 0, 0, 0.4);
-    }
-
-    /* Чёрно-жёлтая подсветка снизу */
-    .key::after {
-      content: "";
-      position: absolute;
-      inset: auto 2px 0 2px;
-      height: 6px;
-      border-radius: 0 0 9px 9px;
-      background: linear-gradient(90deg, #facc15, #fef08a, #111214);
-      opacity: 0.55;
-      pointer-events: none;
-    }
-
-    .key.tested::after { opacity: 0.95; height: 8px; }
-
-    .key.active {
-      background: linear-gradient(180deg, #fef08a, #facc15);
-      color: #090804;
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 #a16207, 0 0 18px rgba(254, 240, 138, 0.85);
-    }
+    .key.dual span { display: block; font-size: 11px; }
+    .key.dual span:last-child { color: var(--key-sub); margin-top: 2px; }
 
     .key.w-15 { flex: 1.5 1 0; }
     .key.w-175 { flex: 1.75 1 0; }
     .key.w-2 { flex: 2 1 0; }
     .key.w-225 { flex: 2.25 1 0; }
-    .key.space {
-      flex: 6.2 1 0;
-      background: linear-gradient(180deg, #2d3138, #121417);
-      color: #fef08a;
-      border-color: rgba(254, 240, 138, 0.45);
-      box-shadow: 0 4px 0 #090a0c, 0 6px 10px rgba(0, 0, 0, 0.4);
+    .key.space { flex: 5.4 1 0; }
+
+    .key.tested {
+      background: var(--tested-bg);
+      border-color: var(--tested-border);
+      box-shadow: inset 0 0 12px rgba(254, 240, 138, 0.28);
     }
 
-    .space-dots {
-      width: 78%;
-      height: 10px;
-      border-radius: 4px;
-      background:
-        radial-gradient(rgba(254, 240, 138, 0.7) 1px, transparent 1.2px) 0 0 / 7px 5px,
-        linear-gradient(90deg, transparent 74%, #facc15 74%, #facc15 82%, #fef08a 82%, #fef08a 88%, transparent 88%);
+    .key.active {
+      background: var(--active-bg);
+      color: var(--active-text);
+      border-color: var(--active-bg);
+      box-shadow: 0 0 16px rgba(254, 240, 138, 0.85);
+      transform: translateY(2px);
+    }
+    .key.active span { color: inherit !important; }
+
+    .nav-col, .num-col {
+      display: grid;
+      gap: 8px;
     }
 
-    .enter-dots {
-      font-size: 9px;
-      letter-spacing: 0.14em;
-      opacity: 0.9;
-      margin-top: 2px;
+    .nav-col {
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(6, 54px);
     }
+
+    .num-col {
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(6, 54px);
+    }
+
+    .num-plus { grid-row: span 2; height: auto; }
+    .num-enter { grid-row: span 2; height: auto; }
+    .num-0 { grid-column: span 2; width: auto; }
+
+    .nav-arrows {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 48px);
+      gap: 8px;
+    }
+
+    .nav-arrows .key[data-code="ArrowUp"] { grid-column: 2; grid-row: 1; }
+    .nav-arrows .key[data-code="ArrowLeft"] { grid-column: 1; grid-row: 2; }
+    .nav-arrows .key[data-code="ArrowDown"] { grid-column: 2; grid-row: 2; }
+    .nav-arrows .key[data-code="ArrowRight"] { grid-column: 3; grid-row: 2; }
+
+    .bottom-toggles {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .toggle-pill {
+      height: 36px;
+      border: 1.5px solid var(--key-border);
+      background: var(--key-bg);
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .toggle-pill.wide { width: 88px; }
+    .toggle-pill.narrow { width: 24px; }
+    .toggle-pill.tested { background: var(--tested-bg); border-color: var(--tested-border); }
+    .toggle-pill.active { background: var(--active-bg); }
 
     .log {
-      width: min(1240px, 100%);
+      width: min(1320px, 100%);
       font-size: 13px;
-      opacity: 0.9;
+      color: var(--accent-soft);
+      opacity: 0.88;
       display: flex;
       justify-content: space-between;
       gap: 12px;
@@ -401,15 +316,6 @@
 <body>
   <canvas id="snowCanvas"></canvas>
 
-  <!-- Чёрно-белый крокодил на фоне -->
-  <svg class="croc-bg" viewBox="0 0 640 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <path d="M24 148C56 124 94 114 138 116L172 88L188 116L222 86L238 114L276 84L292 114L334 86L348 116L392 92L404 120C445 112 496 105 554 114L616 124L598 142L544 144L568 158L495 162L450 156L415 186L382 186L396 156L244 158L260 188L226 188L204 158L130 162C84 164 46 160 24 148Z" fill="#ffffff" stroke="#000000" stroke-width="5" stroke-linejoin="round"/>
-    <path d="M476 116L492 98L508 117L526 101L538 120" fill="#000000"/>
-    <circle cx="548" cy="123" r="6" fill="#000000"/>
-    <circle cx="550" cy="121" r="2" fill="#ffffff"/>
-    <path d="M120 132H455" stroke="#000000" stroke-width="3" stroke-dasharray="14 10" opacity="0.55"/>
-  </svg>
-
   <h1 class="neon-title">NOOBIN</h1>
 
   <div class="topbar">
@@ -417,55 +323,60 @@
       <div>Последняя: <strong id="lastKey">—</strong></div>
       <div>Code: <strong id="lastCode">—</strong></div>
       <div>Нажатий: <strong id="pressCount">0</strong></div>
-      <div>Проверено: <strong id="testedCount">0</strong></div>
+      <div>Проверено клавиш: <strong id="testedCount">0</strong></div>
     </div>
     <div class="controls">
       <label class="switch-label">
         Свитчи:
         <select class="ctrl" id="switchSelect">
-          <option value="creamy">Creamy / Marbly</option>
-          <option value="thock">Heavy Thock</option>
-          <option value="red">Red Linear</option>
-          <option value="brown">Brown Tactile</option>
-          <option value="blue">Blue Clicky</option>
+          <option value="blue">Синие (Loud Clicky)</option>
+          <option value="red">Красные (Loud Linear)</option>
+          <option value="brown">Коричневые (Tactile)</option>
+          <option value="black">Чёрные (Heavy Thock)</option>
+          <option value="creamy">Creamy (Marbly)</option>
           <option value="silent">Без звука</option>
         </select>
       </label>
       <label class="switch-label">
         Громкость:
-        <input class="vol" id="volumeSlider" type="range" min="0" max="2" step="0.05" value="1.35" />
+        <input class="vol" id="volumeSlider" type="range" min="0" max="2" step="0.05" value="1.4" />
       </label>
-      <button class="ctrl" id="resetBtn" type="button">Сброс</button>
+      <button class="ctrl" id="resetBtn" type="button">Сбросить подсветку</button>
     </div>
   </div>
 
   <div class="board-wrap">
-    <div class="tkl-stack">
+    <div class="keyboard" id="keyboard">
+      <!-- Чёрно-белый крокодил прямо на клавиатуре -->
+      <svg class="croc-on-board" viewBox="0 0 640 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M24 148C56 124 94 114 138 116L172 88L188 116L222 86L238 114L276 84L292 114L334 86L348 116L392 92L404 120C445 112 496 105 554 114L616 124L598 142L544 144L568 158L495 162L450 156L415 186L382 186L396 156L244 158L260 188L226 188L204 158L130 162C84 164 46 160 24 148Z" fill="#ffffff" stroke="#000000" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M476 116L492 98L508 117L526 101L538 120" fill="#000000"/>
+        <circle cx="548" cy="123" r="6" fill="#000000"/>
+        <circle cx="550" cy="121" r="2" fill="#ffffff"/>
+        <path d="M120 132H455" stroke="#000000" stroke-width="3.5" stroke-dasharray="14 10"/>
+      </svg>
+
       <div class="extra-f-row" id="extraFRow">
-        <span class="extra-f-label">F13–F25:</span>
+        <span class="extra-f-label">Extended F:</span>
       </div>
 
-      <div class="tkl-case" id="keyboard">
-        <div class="tkl-top">
-          <div class="f-strip" id="fStrip"></div>
-          <div></div>
-          <div class="f-strip" id="fRightStrip"></div>
-        </div>
+      <div class="main-grid">
+        <div class="rows" id="mainRows"></div>
+        <div></div>
+        <div class="nav-col" id="navCol"></div>
+        <div></div>
+        <div class="num-col" id="numCol"></div>
+      </div>
 
-        <div class="tkl-body">
-          <div class="alpha-rows" id="alphaRows"></div>
-          <div></div>
-          <div class="nav-area">
-            <div class="nav-grid" id="navGrid"></div>
-            <div class="arrow-cluster" id="arrowCluster"></div>
-          </div>
-        </div>
+      <div class="bottom-toggles">
+        <button class="toggle-pill wide" data-code="ToggleLeft" type="button"></button>
+        <button class="toggle-pill narrow" data-code="ToggleRight" type="button"></button>
       </div>
     </div>
   </div>
 
   <div class="log">
-    <span>TKL-раскладка + нормальный блок стрелок + F13–F25.</span>
+    <span>Нажатые клавиши остаются подсвеченными жёлтым до нажатия «Сбросить подсветку».</span>
     <span id="history">История: —</span>
   </div>
 
@@ -479,10 +390,10 @@
     function resizeSnow() {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
-      bigFlakes = Array.from({ length: 36 }, () => ({
+      bigFlakes = Array.from({ length: 34 }, () => ({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
-        r: 56 + Math.random() * 78,
+        r: 54 + Math.random() * 76,
         alpha: 0.08 + Math.random() * 0.1,
         drift: (Math.random() - 0.5) * 0.35,
         rot: Math.random() * Math.PI * 2,
@@ -498,7 +409,7 @@
       }));
     }
 
-    function drawSnowflake(x, y, radius, rot, alpha) {
+    function drawSnowflakeShape(x, y, radius, rot, alpha) {
       ctx.save();
       ctx.translate(x, y);
       ctx.rotate(rot);
@@ -525,7 +436,7 @@
         f.rot += f.vRot;
         if (f.x < -f.r) f.x = canvas.width + f.r;
         if (f.x > canvas.width + f.r) f.x = -f.r;
-        drawSnowflake(f.x, f.y, f.r, f.rot, f.alpha);
+        drawSnowflakeShape(f.x, f.y, f.r, f.rot, f.alpha);
       }
       for (const s of smallFlakes) {
         s.y += s.speed;
@@ -550,151 +461,141 @@
     // F13..F25
     const extraFRow = document.getElementById("extraFRow");
     for (let i = 13; i <= 25; i++) {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "f-extra-btn";
-      b.dataset.code = `F${i}`;
-      b.textContent = `F${i}`;
-      extraFRow.appendChild(b);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "key";
+      btn.dataset.code = `F${i}`;
+      btn.textContent = `F${i}`;
+      extraFRow.appendChild(btn);
     }
 
-    // Сборка TKL
-    const fStrip = document.getElementById("fStrip");
-    const knob = document.createElement("button");
-    knob.type = "button";
-    knob.className = "knob-box";
-    knob.dataset.code = "AudioVolumeMute";
-    knob.title = "Mute / Knob";
-    knob.innerHTML = "<i></i>";
-    fStrip.appendChild(knob);
-
-    const bars = document.createElement("div");
-    bars.className = "knob-bars";
-    bars.innerHTML = "<span></span><span></span><span></span>";
-    fStrip.appendChild(bars);
-
-    const F_KEYS = ["F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12"];
-    F_KEYS.forEach((code, idx) => {
-      if (idx === 4 || idx === 8) {
-        const gap = document.createElement("div");
-        gap.className = "f-gap";
-        fStrip.appendChild(gap);
-      }
-      const k = document.createElement("button");
-      k.type = "button";
-      k.className = `key f-key ${idx < 4 || (idx >= 8 && idx < 12) ? "shade" : ""}`;
-      k.dataset.code = code;
-      k.textContent = code;
-      fStrip.appendChild(k);
-    });
-
-    const fRightStrip = document.getElementById("fRightStrip");
-    [
-      { code: "PrintScreen", label: "Prt" },
-      { code: "ScrollLock", label: "Scr" },
-      { code: "Pause", label: "Pau" }
-    ].forEach((cfg) => {
-      const k = document.createElement("button");
-      k.type = "button";
-      k.className = "key f-key shade";
-      k.dataset.code = cfg.code;
-      k.textContent = cfg.label;
-      fRightStrip.appendChild(k);
-    });
-
-    const ALPHA_ROWS = [
+    // Основная раскладка как раньше
+    const MAIN_ROWS = [
       [
-        { code: "Backquote", label: "~ `", cls: "shade" },
-        { code: "Digit1", label: "1 !" }, { code: "Digit2", label: "2 @" }, { code: "Digit3", label: "3 #" },
-        { code: "Digit4", label: "4 $" }, { code: "Digit5", label: "5 %" }, { code: "Digit6", label: "6 ^" },
-        { code: "Digit7", label: "7 &" }, { code: "Digit8", label: "8 *" }, { code: "Digit9", label: "9 (" },
-        { code: "Digit0", label: "0 )" }, { code: "Minus", label: "- _" }, { code: "Equal", label: "= +" },
-        { code: "Backspace", label: "←", cls: "w-2 shade" }
+        { code: "Escape", label: "Esc" },
+        { code: "F1", label: "F1" }, { code: "F2", label: "F2" }, { code: "F3", label: "F3" }, { code: "F4", label: "F4" },
+        { code: "F5", label: "F5" }, { code: "F6", label: "F6" }, { code: "F7", label: "F7" }, { code: "F8", label: "F8" },
+        { code: "F9", label: "F9" }, { code: "F10", label: "F10" }, { code: "F11", label: "F11" }, { code: "F12", label: "F12" }
       ],
       [
-        { code: "Tab", label: "Tab", cls: "w-15 shade" },
+        { code: "Backquote", top: "~", bottom: "`", dual: true },
+        { code: "Digit1", label: "1" }, { code: "Digit2", label: "2" }, { code: "Digit3", label: "3" },
+        { code: "Digit4", label: "4" }, { code: "Digit5", label: "5" }, { code: "Digit6", label: "6" },
+        { code: "Digit7", label: "7" }, { code: "Digit8", label: "8" }, { code: "Digit9", label: "9" },
+        { code: "Digit0", label: "0" },
+        { code: "Minus", top: "_", bottom: "-", dual: true },
+        { code: "Equal", top: "+", bottom: "=", dual: true },
+        { code: "Backspace", label: "Backspace", cls: "w-2" }
+      ],
+      [
+        { code: "Tab", label: "Tab", cls: "w-15" },
         { code: "KeyQ", label: "Q" }, { code: "KeyW", label: "W" }, { code: "KeyE", label: "E" },
         { code: "KeyR", label: "R" }, { code: "KeyT", label: "T" }, { code: "KeyY", label: "Y" },
         { code: "KeyU", label: "U" }, { code: "KeyI", label: "I" }, { code: "KeyO", label: "O" },
-        { code: "KeyP", label: "P" }, { code: "BracketLeft", label: "[ {" }, { code: "BracketRight", label: "] }" },
-        { code: "Backslash", label: "\\ |", cls: "w-15 shade" }
+        { code: "KeyP", label: "P" },
+        { code: "BracketLeft", top: "{", bottom: "[", dual: true },
+        { code: "BracketRight", top: "}", bottom: "]", dual: true },
+        { code: "Backslash", top: "|", bottom: "\\", dual: true, cls: "w-15" }
       ],
       [
-        { code: "CapsLock", label: "Caps", cls: "w-175 shade" },
+        { code: "CapsLock", label: "Caps", cls: "w-175" },
         { code: "KeyA", label: "A" }, { code: "KeyS", label: "S" }, { code: "KeyD", label: "D" },
         { code: "KeyF", label: "F" }, { code: "KeyG", label: "G" }, { code: "KeyH", label: "H" },
         { code: "KeyJ", label: "J" }, { code: "KeyK", label: "K" }, { code: "KeyL", label: "L" },
-        { code: "Semicolon", label: "; :" }, { code: "Quote", label: "' \"" },
-        { code: "Enter", label: "Enter", cls: "w-225 dark-cap", dots: true }
+        { code: "Semicolon", top: ":", bottom: ";", dual: true },
+        { code: "Quote", top: "\"", bottom: "'", dual: true },
+        { code: "Enter", label: "Enter", cls: "w-225" }
       ],
       [
-        { code: "ShiftLeft", label: "Shift", cls: "w-225 shade" },
+        { code: "ShiftLeft", label: "Shift", cls: "w-225" },
         { code: "KeyZ", label: "Z" }, { code: "KeyX", label: "X" }, { code: "KeyC", label: "C" },
         { code: "KeyV", label: "V" }, { code: "KeyB", label: "B" }, { code: "KeyN", label: "N" },
-        { code: "KeyM", label: "M" }, { code: "Comma", label: ", <" }, { code: "Period", label: ". >" },
-        { code: "Slash", label: "/ ?" }, { code: "ShiftRight", label: "Shift", cls: "w-225 shade" }
+        { code: "KeyM", label: "M" },
+        { code: "Comma", top: "<", bottom: ",", dual: true },
+        { code: "Period", top: ">", bottom: ".", dual: true },
+        { code: "Slash", top: "?", bottom: "/", dual: true },
+        { code: "ShiftRight", label: "Shift", cls: "w-225" }
       ],
       [
-        { code: "ControlLeft", label: "Ctrl", cls: "shade" },
-        { code: "MetaLeft", label: "Win", cls: "shade" },
-        { code: "AltLeft", label: "Alt", cls: "shade" },
-        { code: "Space", label: "", cls: "space", spaceDots: true },
-        { code: "AltRight", label: "Fn", cls: "shade" },
-        { code: "ContextMenu", label: "≡", cls: "shade" },
-        { code: "ControlRight", label: "Ctrl", cls: "shade" }
+        { code: "ControlLeft", label: "Ctrl" },
+        { code: "MetaLeft", label: "⊞" },
+        { code: "AltLeft", label: "Alt" },
+        { code: "Space", label: "", cls: "space" },
+        { code: "AltRight", label: "Alt" },
+        { code: "ContextMenu", label: "☰" },
+        { code: "ControlRight", label: "Ctrl" }
       ]
     ];
 
-    const alphaRowsEl = document.getElementById("alphaRows");
-    ALPHA_ROWS.forEach((row) => {
-      const div = document.createElement("div");
-      div.className = "alpha-row";
-      row.forEach((cfg) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = `key ${cfg.cls || ""}`.trim();
-        btn.dataset.code = cfg.code;
-        if (cfg.spaceDots) {
-          btn.innerHTML = '<span class="space-dots"></span>';
-        } else if (cfg.dots) {
-          btn.innerHTML = `<span>${cfg.label}</span><span class="enter-dots">••••••</span>`;
-        } else {
-          btn.textContent = cfg.label;
-        }
-        div.appendChild(btn);
-      });
-      alphaRowsEl.appendChild(div);
-    });
+    const NAV_KEYS = [
+      { code: "PrintScreen", top: "Prt", bottom: "Sc", dual: true },
+      { code: "ScrollLock", top: "Scr", bottom: "Lk", dual: true },
+      { code: "Pause", label: "Pause" },
+      { code: "PageUp", top: "Pg", bottom: "Up", dual: true },
+      { code: "Home", label: "Home" },
+      { code: "End", label: "End" },
+      { code: "PageDown", top: "Pg", bottom: "Dn", dual: true },
+      { code: "Insert", label: "Ins" },
+      { code: "Delete", label: "Del" }
+    ];
 
-    const navGridEl = document.getElementById("navGrid");
-    [
-      { code: "Insert", label: "Ins" }, { code: "Home", label: "Home" }, { code: "PageUp", label: "PgUp" },
-      { code: "Delete", label: "Del" }, { code: "End", label: "End" }, { code: "PageDown", label: "PgDn" }
-    ].forEach((cfg) => {
+    const NUM_KEYS = [
+      { code: "NumLock", top: "Num", bottom: "Lock", dual: true },
+      { code: "NumpadDivide", label: "/" },
+      { code: "NumpadMultiply", label: "*" },
+      { code: "NumpadSubtract", label: "-" },
+      { code: "Numpad7", label: "7" },
+      { code: "Numpad8", label: "8" },
+      { code: "Numpad9", label: "9" },
+      { code: "NumpadAdd", label: "+", cls: "num-plus" },
+      { code: "Numpad4", label: "4" },
+      { code: "Numpad5", label: "5" },
+      { code: "Numpad6", label: "6" },
+      { code: "Numpad1", label: "1" },
+      { code: "Numpad2", label: "2" },
+      { code: "Numpad3", label: "3" },
+      { code: "NumpadEnter", label: "Enter", cls: "num-enter" },
+      { code: "Numpad0", label: "0", cls: "num-0" },
+      { code: "NumpadDecimal", label: "." }
+    ];
+
+    function makeKeyEl(cfg) {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "key shade";
+      btn.className = `key ${cfg.cls || ""} ${cfg.dual ? "dual" : ""}`.trim();
       btn.dataset.code = cfg.code;
-      btn.textContent = cfg.label;
-      navGridEl.appendChild(btn);
+      if (cfg.dual) {
+        btn.innerHTML = `<span>${cfg.top}</span><span>${cfg.bottom}</span>`;
+      } else {
+        btn.textContent = cfg.label;
+      }
+      return btn;
+    }
+
+    const mainRowsEl = document.getElementById("mainRows");
+    MAIN_ROWS.forEach((row) => {
+      const rowEl = document.createElement("div");
+      rowEl.className = "row";
+      row.forEach((cfg) => rowEl.appendChild(makeKeyEl(cfg)));
+      mainRowsEl.appendChild(rowEl);
     });
 
-    const arrowClusterEl = document.getElementById("arrowCluster");
+    const navColEl = document.getElementById("navCol");
+    NAV_KEYS.forEach((cfg) => navColEl.appendChild(makeKeyEl(cfg)));
+    const arrowWrap = document.createElement("div");
+    arrowWrap.className = "nav-arrows";
     [
       { code: "ArrowUp", label: "↑" },
       { code: "ArrowLeft", label: "←" },
       { code: "ArrowDown", label: "↓" },
       { code: "ArrowRight", label: "→" }
-    ].forEach((cfg) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "key shade";
-      btn.dataset.code = cfg.code;
-      btn.textContent = cfg.label;
-      arrowClusterEl.appendChild(btn);
-    });
+    ].forEach((cfg) => arrowWrap.appendChild(makeKeyEl(cfg)));
+    navColEl.appendChild(arrowWrap);
 
-    // Реалистичный синтез звука свитчей
+    const numColEl = document.getElementById("numCol");
+    NUM_KEYS.forEach((cfg) => numColEl.appendChild(makeKeyEl(cfg)));
+
+    // Звук свитчей
     const switchSelect = document.getElementById("switchSelect");
     const volumeSlider = document.getElementById("volumeSlider");
     let audioCtx = null;
@@ -752,15 +653,11 @@
       const jitter = 0.94 + Math.random() * 0.12;
 
       if (isRelease) {
-        if (type === "blue") {
-          playNoiseBurst(3400 * jitter, 4.5, 0.25 * vol, 0.018);
-        } else {
-          playNoiseBurst(1600 * jitter, 2.2, 0.12 * vol, 0.022);
-        }
+        playNoiseBurst(type === "blue" ? 3400 * jitter : 1600 * jitter, 3.2, 0.16 * vol, 0.018);
         return;
       }
 
-      if (type === "thock") {
+      if (type === "black") {
         playBodyThump(165 * jitter, 0.055, 0.55 * vol);
         playNoiseBurst(720 * jitter, 1.8, 0.48 * vol, 0.032);
       } else if (type === "red") {
@@ -770,14 +667,14 @@
         playBodyThump(215 * jitter, 0.042, 0.4 * vol);
         playNoiseBurst(1280 * jitter, 2.8, 0.42 * vol, 0.028);
         playNoiseBurst(2600 * jitter, 5.0, 0.18 * vol, 0.014, 0.004);
-      } else if (type === "blue") {
-        playBodyThump(260 * jitter, 0.03, 0.28 * vol);
-        playNoiseBurst(3800 * jitter, 5.2, 0.65 * vol, 0.022);
-        playNoiseBurst(5200 * jitter, 6.0, 0.42 * vol, 0.016, 0.006);
-      } else {
+      } else if (type === "creamy") {
         playBodyThump(250 * jitter, 0.048, 0.46 * vol);
         playNoiseBurst(1120 * jitter, 3.4, 0.45 * vol, 0.028);
         playNoiseBurst(2150 * jitter, 4.2, 0.24 * vol, 0.018, 0.006);
+      } else {
+        playBodyThump(260 * jitter, 0.03, 0.28 * vol);
+        playNoiseBurst(3800 * jitter, 5.2, 0.65 * vol, 0.022);
+        playNoiseBurst(5200 * jitter, 6.0, 0.42 * vol, 0.016, 0.006);
       }
     }
 
@@ -828,7 +725,7 @@
       setKeyState(e.code, false, e.key);
     });
 
-    document.querySelector(".tkl-stack").addEventListener("pointerdown", (e) => {
+    document.getElementById("keyboard").addEventListener("pointerdown", (e) => {
       const target = e.target.closest("[data-code]");
       if (!target) return;
       const code = target.dataset.code;
