@@ -7,14 +7,12 @@
   <style>
     :root {
       --bg: #070705;
-      --panel: rgba(14, 13, 9, 0.9);
-      --key-bg: #12100a;
-      --key-border: rgba(255, 214, 10, 0.58);
-      --key-text: #fff7cc;
-      --key-sub: rgba(254, 240, 138, 0.65);
-      --active-bg: #fef08a;
-      --active-text: #090804;
-      --tested-bg: rgba(250, 204, 21, 0.22);
+      --case-top: #e7ebf0;
+      --case-bot: #cfd5dd;
+      --cap-light: #f3f5f8;
+      --cap-mid: #d3d8e0;
+      --cap-dark: #6d737d;
+      --cap-text: #272b33;
       --accent: #fde047;
       --accent-soft: #fef08a;
     }
@@ -34,7 +32,7 @@
         radial-gradient(circle at 18% 15%, rgba(254, 240, 138, 0.14), transparent 36%),
         radial-gradient(circle at 85% 80%, rgba(250, 204, 21, 0.1), transparent 42%),
         var(--bg);
-      color: var(--key-text);
+      color: var(--accent-soft);
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       overflow-x: hidden;
       position: relative;
@@ -87,7 +85,7 @@
     }
 
     .topbar {
-      width: min(1320px, 100%);
+      width: min(1240px, 100%);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -95,7 +93,7 @@
       gap: 12px;
       padding: 10px 16px;
       border-radius: 14px;
-      background: rgba(18, 16, 10, 0.88);
+      background: rgba(18, 16, 10, 0.9);
       border: 1px solid rgba(254, 240, 138, 0.35);
       backdrop-filter: blur(8px);
     }
@@ -124,38 +122,31 @@
       gap: 6px;
     }
 
-    select.ctrl, button.ctrl {
-      padding: 7px 13px;
+    select.ctrl, button.ctrl, input[type="range"].vol {
       border-radius: 999px;
       border: 1px solid rgba(254, 240, 138, 0.45);
       background: rgba(250, 204, 21, 0.09);
       color: var(--accent-soft);
       font-size: 13px;
       cursor: pointer;
-      transition: 0.15s ease;
     }
 
-    select.ctrl option {
-      background: #12100a;
-      color: #fef08a;
-    }
-
-    button.ctrl:hover, select.ctrl:hover {
-      background: rgba(254, 240, 138, 0.2);
-    }
+    select.ctrl, button.ctrl { padding: 7px 13px; }
+    select.ctrl option { background: #12100a; color: #fef08a; }
+    input[type="range"].vol { width: 92px; accent-color: #fde047; }
 
     .board-wrap {
-      width: min(1320px, 100%);
+      width: min(1240px, 100%);
       overflow-x: auto;
       padding: 18px;
-      border-radius: 22px;
-      background: var(--panel);
+      border-radius: 24px;
+      background: rgba(14, 13, 9, 0.88);
       border: 1px solid rgba(254, 240, 138, 0.28);
       box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75);
     }
 
-    .keyboard {
-      min-width: 1200px;
+    .tkl-stack {
+      min-width: 1060px;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -165,127 +156,207 @@
       display: flex;
       gap: 6px;
       align-items: center;
-      padding: 6px 8px;
+      padding: 6px 10px;
       border-radius: 14px;
-      background: rgba(250, 204, 21, 0.04);
-      border: 1px dashed rgba(254, 240, 138, 0.28);
+      background: rgba(250, 204, 21, 0.05);
+      border: 1px dashed rgba(254, 240, 138, 0.3);
     }
 
     .extra-f-label {
       font-size: 11px;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--accent);
       margin-right: 4px;
       white-space: nowrap;
     }
 
-    .extra-f-row .key {
-      height: 36px;
-      border-radius: 9px;
-      font-size: 12px;
-    }
-
-    .main-grid {
-      display: grid;
-      grid-template-columns: 1fr 12px 156px 12px 212px;
-      gap: 0;
-      align-items: stretch;
-    }
-
-    .rows { display: flex; flex-direction: column; gap: 8px; }
-    .row { display: flex; gap: 8px; }
-
-    .key {
-      position: relative;
-      height: 54px;
+    .extra-f-row .f-extra-btn {
       flex: 1 1 0;
-      min-width: 0;
-      border-radius: 12px;
-      border: 1.5px solid var(--key-border);
-      background: var(--key-bg);
-      color: var(--key-text);
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid rgba(254, 240, 138, 0.45);
+      background: #17140d;
+      color: #fef08a;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .extra-f-row .f-extra-btn.tested { background: rgba(250, 204, 21, 0.24); }
+    .extra-f-row .f-extra-btn.active {
+      background: #fef08a;
+      color: #090804;
+      transform: translateY(1px);
+    }
+
+    /* Корпус в стиле фото */
+    .tkl-case {
+      padding: 14px 16px 16px;
+      border-radius: 26px;
+      background: linear-gradient(180deg, var(--case-top), var(--case-bot));
+      box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 0.85),
+        inset 0 -4px 8px rgba(40, 46, 56, 0.28),
+        0 18px 40px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .tkl-top {
+      display: grid;
+      grid-template-columns: 1fr 12px 232px;
+      align-items: center;
+    }
+
+    .f-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .knob-box {
+      width: 54px;
+      height: 44px;
+      border-radius: 11px;
+      background: linear-gradient(145deg, #777e8a, #4d535c);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.25), 0 4px 8px rgba(0, 0, 0, 0.25);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-size: 13px;
-      line-height: 1.1;
+      gap: 3px;
       cursor: pointer;
-      transition: transform 0.05s ease, background 0.08s ease;
+      margin-right: 4px;
     }
 
-    .key.dual span { display: block; font-size: 11px; }
-    .key.dual span:last-child { color: var(--key-sub); margin-top: 2px; }
+    .knob-box i {
+      display: block;
+      width: 2px;
+      height: 16px;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .knob-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-right: 6px;
+    }
+
+    .knob-bars span {
+      width: 14px;
+      height: 2.5px;
+      border-radius: 2px;
+      background: #8e96a3;
+    }
+
+    .f-gap { width: 14px; }
+
+    .tkl-body {
+      display: grid;
+      grid-template-columns: 1fr 12px 232px;
+      gap: 0;
+    }
+
+    .alpha-rows { display: flex; flex-direction: column; gap: 7px; }
+    .alpha-row { display: flex; gap: 6px; }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      align-content: start;
+    }
+
+    .arrow-spacer { height: 50px; }
+
+    .key {
+      position: relative;
+      height: 50px;
+      flex: 1 1 0;
+      min-width: 0;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      background: linear-gradient(180deg, #f8fafc, var(--cap-mid));
+      color: var(--cap-text);
+      box-shadow:
+        0 4px 0 #9aa2b0,
+        0 6px 10px rgba(15, 23, 42, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.04s ease, box-shadow 0.04s ease;
+      overflow: hidden;
+    }
+
+    .key.f-key { height: 42px; font-size: 11px; }
+    .key.shade {
+      background: linear-gradient(180deg, #dde2ea, #b6beca);
+    }
+    .key.dark-cap {
+      background: linear-gradient(180deg, #79808c, #565c66);
+      color: #f8fafc;
+      box-shadow: 0 4px 0 #373b42, 0 6px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Подсветка как на фото: голубой слева, синий центр, фиолетовый справа */
+    .key::after {
+      content: "";
+      position: absolute;
+      inset: auto 2px 0 2px;
+      height: 6px;
+      border-radius: 0 0 9px 9px;
+      background: var(--rgb, #a855f7);
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    .key.tested::after { opacity: 0.95; height: 8px; }
+
+    .key.active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #7b8391, 0 0 16px var(--rgb, #a855f7);
+    }
 
     .key.w-15 { flex: 1.5 1 0; }
     .key.w-175 { flex: 1.75 1 0; }
     .key.w-2 { flex: 2 1 0; }
     .key.w-225 { flex: 2.25 1 0; }
-    .key.space { flex: 5.4 1 0; }
-
-    .key.tested { background: var(--tested-bg); }
-    .key.active {
-      background: var(--active-bg);
-      color: var(--active-text);
-      border-color: var(--active-bg);
-      transform: translateY(2px);
-    }
-    .key.active span { color: inherit !important; }
-
-    .nav-col, .num-col {
-      display: grid;
-      gap: 8px;
+    .key.space {
+      flex: 6.2 1 0;
+      background: linear-gradient(180deg, #7c8491, #555b66);
+      color: #e2e8f0;
+      box-shadow: 0 4px 0 #373b42, 0 6px 10px rgba(0, 0, 0, 0.35);
     }
 
-    .nav-col {
-      grid-template-columns: repeat(3, 1fr);
-      grid-template-rows: repeat(6, 54px);
+    .space-dots {
+      width: 78%;
+      height: 10px;
+      border-radius: 4px;
+      background:
+        radial-gradient(rgba(255, 255, 255, 0.55) 1px, transparent 1.2px) 0 0 / 7px 5px,
+        linear-gradient(90deg, transparent 74%, #2dd4bf 74%, #2dd4bf 82%, #0ea5e9 82%, #0ea5e9 88%, transparent 88%);
     }
 
-    .num-col {
-      grid-template-columns: repeat(4, 1fr);
-      grid-template-rows: repeat(6, 54px);
+    .enter-dots {
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      opacity: 0.85;
+      margin-top: 2px;
     }
-
-    .num-plus { grid-row: span 2; height: auto; }
-    .num-enter { grid-row: span 2; height: auto; }
-    .num-0 { grid-column: span 2; width: auto; }
-
-    .nav-arrows {
-      grid-column: 1 / -1;
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .nav-arrows .key { flex: 0 0 48px; height: 48px; border-radius: 11px; }
-
-    .bottom-toggles {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 4px;
-    }
-
-    .toggle-pill {
-      height: 36px;
-      border: 1.5px solid var(--key-border);
-      background: var(--key-bg);
-      border-radius: 9px;
-      cursor: pointer;
-    }
-
-    .toggle-pill.wide { width: 88px; }
-    .toggle-pill.narrow { width: 24px; }
-    .toggle-pill.active { background: var(--active-bg); }
 
     .log {
-      width: min(1320px, 100%);
+      width: min(1240px, 100%);
       font-size: 13px;
-      color: var(--accent-soft);
-      opacity: 0.85;
+      opacity: 0.88;
       display: flex;
       justify-content: space-between;
       gap: 12px;
@@ -303,53 +374,57 @@
       <div>Последняя: <strong id="lastKey">—</strong></div>
       <div>Code: <strong id="lastCode">—</strong></div>
       <div>Нажатий: <strong id="pressCount">0</strong></div>
-      <div>Проверено клавиш: <strong id="testedCount">0</strong></div>
+      <div>Проверено: <strong id="testedCount">0</strong></div>
     </div>
     <div class="controls">
       <label class="switch-label">
         Свитчи:
         <select class="ctrl" id="switchSelect">
-          <option value="blue">Синие (Loud Clicky)</option>
-          <option value="red">Красные (Loud Linear)</option>
-          <option value="brown">Коричневые (Tactile)</option>
-          <option value="black">Чёрные (Heavy Thock)</option>
-          <option value="panda">Holy Panda (Pop)</option>
-          <option value="creamy">Creamy (Marbly)</option>
+          <option value="creamy">Creamy / Marbly</option>
+          <option value="thock">Heavy Thock</option>
+          <option value="red">Red Linear</option>
+          <option value="brown">Brown Tactile</option>
+          <option value="blue">Blue Clicky</option>
           <option value="silent">Без звука</option>
         </select>
       </label>
-      <button class="ctrl" id="resetBtn" type="button">Сбросить подсветку</button>
+      <label class="switch-label">
+        Громкость:
+        <input class="vol" id="volumeSlider" type="range" min="0" max="2" step="0.05" value="1.35" />
+      </label>
+      <button class="ctrl" id="resetBtn" type="button">Сброс</button>
     </div>
   </div>
 
   <div class="board-wrap">
-    <div class="keyboard" id="keyboard">
+    <div class="tkl-stack">
       <div class="extra-f-row" id="extraFRow">
-        <span class="extra-f-label">Extended F:</span>
+        <span class="extra-f-label">F13–F25:</span>
       </div>
 
-      <div class="main-grid">
-        <div class="rows" id="mainRows"></div>
-        <div></div>
-        <div class="nav-col" id="navCol"></div>
-        <div></div>
-        <div class="num-col" id="numCol"></div>
-      </div>
+      <div class="tkl-case" id="keyboard">
+        <div class="tkl-top">
+          <div class="f-strip" id="fStrip"></div>
+          <div></div>
+          <div class="f-strip" id="fRightStrip"></div>
+        </div>
 
-      <div class="bottom-toggles">
-        <button class="toggle-pill wide" data-code="ToggleLeft" type="button"></button>
-        <button class="toggle-pill narrow" data-code="ToggleRight" type="button"></button>
+        <div class="tkl-body">
+          <div class="alpha-rows" id="alphaRows"></div>
+          <div></div>
+          <div class="nav-grid" id="navGrid"></div>
+        </div>
       </div>
     </div>
   </div>
 
   <div class="log">
-    <span>Нажимайте клавиши или кликайте по F13–F25 для проверки.</span>
+    <span>TKL-раскладка в стиле фото + F13–F25 сверху.</span>
     <span id="history">История: —</span>
   </div>
 
   <script>
-    // 1. Фон: много больших фоновых снежинок + падающие мелкие
+    // Снежинки: много больших + падающие мелкие
     const canvas = document.getElementById("snowCanvas");
     const ctx = canvas.getContext("2d");
     let bigFlakes = [];
@@ -358,10 +433,10 @@
     function resizeSnow() {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
-      bigFlakes = Array.from({ length: 34 }, () => ({
+      bigFlakes = Array.from({ length: 36 }, () => ({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
-        r: 52 + Math.random() * 74,
+        r: 56 + Math.random() * 78,
         alpha: 0.08 + Math.random() * 0.1,
         drift: (Math.random() - 0.5) * 0.35,
         rot: Math.random() * Math.PI * 2,
@@ -377,7 +452,7 @@
       }));
     }
 
-    function drawSnowflakeShape(x, y, radius, rot, alpha) {
+    function drawSnowflake(x, y, radius, rot, alpha) {
       ctx.save();
       ctx.translate(x, y);
       ctx.rotate(rot);
@@ -399,15 +474,13 @@
 
     function tickSnow() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-
       for (const f of bigFlakes) {
         f.x += f.drift;
         f.rot += f.vRot;
         if (f.x < -f.r) f.x = canvas.width + f.r;
         if (f.x > canvas.width + f.r) f.x = -f.r;
-        drawSnowflakeShape(f.x, f.y, f.r, f.rot, f.alpha);
+        drawSnowflake(f.x, f.y, f.r, f.rot, f.alpha);
       }
-
       for (const s of smallFlakes) {
         s.y += s.speed;
         s.sway += 0.02;
@@ -428,201 +501,237 @@
     resizeSnow();
     tickSnow();
 
-    // 2. Клавиатура + F13..F25
+    // F13..F25
     const extraFRow = document.getElementById("extraFRow");
     for (let i = 13; i <= 25; i++) {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "key";
-      btn.dataset.code = `F${i}`;
-      btn.textContent = `F${i}`;
-      extraFRow.appendChild(btn);
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "f-extra-btn";
+      b.dataset.code = `F${i}`;
+      b.textContent = `F${i}`;
+      extraFRow.appendChild(b);
     }
 
-    const MAIN_ROWS = [
+    // Сборка TKL как на фото
+    const fStrip = document.getElementById("fStrip");
+    const knob = document.createElement("button");
+    knob.type = "button";
+    knob.className = "knob-box";
+    knob.dataset.code = "AudioVolumeMute";
+    knob.title = "Mute / Knob";
+    knob.innerHTML = "<i></i>";
+    fStrip.appendChild(knob);
+
+    const bars = document.createElement("div");
+    bars.className = "knob-bars";
+    bars.innerHTML = "<span></span><span></span><span></span>";
+    fStrip.appendChild(bars);
+
+    const F_KEYS = ["F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12"];
+    F_KEYS.forEach((code, idx) => {
+      if (idx === 4 || idx === 8) {
+        const gap = document.createElement("div");
+        gap.className = "f-gap";
+        fStrip.appendChild(gap);
+      }
+      const k = document.createElement("button");
+      k.type = "button";
+      k.className = `key f-key ${idx < 4 || (idx >= 8 && idx < 12) ? "shade" : ""}`;
+      k.dataset.code = code;
+      k.textContent = code;
+      fStrip.appendChild(k);
+    });
+
+    const fRightStrip = document.getElementById("fRightStrip");
+    [
+      { code: "PrintScreen", label: "Prt" },
+      { code: "ScrollLock", label: "Scr" },
+      { code: "Pause", label: "Pau" }
+    ].forEach((cfg) => {
+      const k = document.createElement("button");
+      k.type = "button";
+      k.className = "key f-key shade";
+      k.dataset.code = cfg.code;
+      k.textContent = cfg.label;
+      fRightStrip.appendChild(k);
+    });
+
+    const ALPHA_ROWS = [
       [
-        { code: "Escape", label: "Esc" },
-        { code: "F1", label: "F1" }, { code: "F2", label: "F2" }, { code: "F3", label: "F3" }, { code: "F4", label: "F4" },
-        { code: "F5", label: "F5" }, { code: "F6", label: "F6" }, { code: "F7", label: "F7" }, { code: "F8", label: "F8" },
-        { code: "F9", label: "F9" }, { code: "F10", label: "F10" }, { code: "F11", label: "F11" }, { code: "F12", label: "F12" }
+        { code: "Backquote", label: "~ `", cls: "shade" },
+        { code: "Digit1", label: "1 !" }, { code: "Digit2", label: "2 @" }, { code: "Digit3", label: "3 #" },
+        { code: "Digit4", label: "4 $" }, { code: "Digit5", label: "5 %" }, { code: "Digit6", label: "6 ^" },
+        { code: "Digit7", label: "7 &" }, { code: "Digit8", label: "8 *" }, { code: "Digit9", label: "9 (" },
+        { code: "Digit0", label: "0 )" }, { code: "Minus", label: "- _" }, { code: "Equal", label: "= +" },
+        { code: "Backspace", label: "←", cls: "w-2 shade" }
       ],
       [
-        { code: "Backquote", top: "~", bottom: "`", dual: true },
-        { code: "Digit1", label: "1" }, { code: "Digit2", label: "2" }, { code: "Digit3", label: "3" },
-        { code: "Digit4", label: "4" }, { code: "Digit5", label: "5" }, { code: "Digit6", label: "6" },
-        { code: "Digit7", label: "7" }, { code: "Digit8", label: "8" }, { code: "Digit9", label: "9" },
-        { code: "Digit0", label: "0" },
-        { code: "Minus", top: "_", bottom: "-", dual: true },
-        { code: "Equal", top: "+", bottom: "=", dual: true },
-        { code: "Backspace", label: "Backspace", cls: "w-2" }
-      ],
-      [
-        { code: "Tab", label: "Tab", cls: "w-15" },
+        { code: "Tab", label: "Tab", cls: "w-15 shade" },
         { code: "KeyQ", label: "Q" }, { code: "KeyW", label: "W" }, { code: "KeyE", label: "E" },
         { code: "KeyR", label: "R" }, { code: "KeyT", label: "T" }, { code: "KeyY", label: "Y" },
         { code: "KeyU", label: "U" }, { code: "KeyI", label: "I" }, { code: "KeyO", label: "O" },
-        { code: "KeyP", label: "P" },
-        { code: "BracketLeft", top: "{", bottom: "[", dual: true },
-        { code: "BracketRight", top: "}", bottom: "]", dual: true },
-        { code: "Backslash", top: "|", bottom: "\\", dual: true, cls: "w-15" }
+        { code: "KeyP", label: "P" }, { code: "BracketLeft", label: "[ {" }, { code: "BracketRight", label: "] }" },
+        { code: "Backslash", label: "\\ |", cls: "w-15 shade" }
       ],
       [
-        { code: "CapsLock", label: "Caps", cls: "w-175" },
+        { code: "CapsLock", label: "Caps", cls: "w-175 shade" },
         { code: "KeyA", label: "A" }, { code: "KeyS", label: "S" }, { code: "KeyD", label: "D" },
         { code: "KeyF", label: "F" }, { code: "KeyG", label: "G" }, { code: "KeyH", label: "H" },
         { code: "KeyJ", label: "J" }, { code: "KeyK", label: "K" }, { code: "KeyL", label: "L" },
-        { code: "Semicolon", top: ":", bottom: ";", dual: true },
-        { code: "Quote", top: "\"", bottom: "'", dual: true },
-        { code: "Enter", label: "Enter", cls: "w-225" }
+        { code: "Semicolon", label: "; :" }, { code: "Quote", label: "' \"" },
+        { code: "Enter", label: "Enter", cls: "w-225 dark-cap", dots: true }
       ],
       [
-        { code: "ShiftLeft", label: "Shift", cls: "w-225" },
+        { code: "ShiftLeft", label: "Shift", cls: "w-225 shade" },
         { code: "KeyZ", label: "Z" }, { code: "KeyX", label: "X" }, { code: "KeyC", label: "C" },
         { code: "KeyV", label: "V" }, { code: "KeyB", label: "B" }, { code: "KeyN", label: "N" },
-        { code: "KeyM", label: "M" },
-        { code: "Comma", top: "<", bottom: ",", dual: true },
-        { code: "Period", top: ">", bottom: ".", dual: true },
-        { code: "Slash", top: "?", bottom: "/", dual: true },
-        { code: "ShiftRight", label: "Shift", cls: "w-225" }
+        { code: "KeyM", label: "M" }, { code: "Comma", label: ", <" }, { code: "Period", label: ". >" },
+        { code: "Slash", label: "/ ?" }, { code: "ShiftRight", label: "Shift", cls: "w-175 shade" },
+        { code: "ArrowUp", label: "↑", cls: "shade" }
       ],
       [
-        { code: "ControlLeft", label: "Ctrl" },
-        { code: "MetaLeft", label: "⊞" },
-        { code: "AltLeft", label: "Alt" },
-        { code: "Space", label: "", cls: "space" },
-        { code: "AltRight", label: "Alt" },
-        { code: "ContextMenu", label: "☰" },
-        { code: "ControlRight", label: "Ctrl" }
+        { code: "ControlLeft", label: "Ctrl", cls: "shade" },
+        { code: "MetaLeft", label: "Win", cls: "shade" },
+        { code: "AltLeft", label: "Alt", cls: "shade" },
+        { code: "Space", label: "", cls: "space", spaceDots: true },
+        { code: "AltRight", label: "Fn", cls: "shade" },
+        { code: "ContextMenu", label: "≡", cls: "shade" },
+        { code: "ControlRight", label: "Ctrl", cls: "shade" },
+        { code: "ArrowLeft", label: "←", cls: "shade" },
+        { code: "ArrowDown", label: "↓", cls: "shade" },
+        { code: "ArrowRight", label: "→", cls: "shade" }
       ]
     ];
 
-    const NAV_KEYS = [
-      { code: "PrintScreen", top: "Prt", bottom: "Sc", dual: true },
-      { code: "ScrollLock", top: "Scr", bottom: "Lk", dual: true },
-      { code: "Pause", label: "Pause" },
-      { code: "PageUp", top: "Pg", bottom: "Up", dual: true },
-      { code: "Home", label: "Home" },
-      { code: "End", label: "End" },
-      { code: "PageDown", top: "Pg", bottom: "Dn", dual: true },
-      { code: "Insert", label: "Ins" },
-      { code: "Delete", label: "Del" },
-      { code: "ArrowUp", label: "^" }
-    ];
+    const alphaRowsEl = document.getElementById("alphaRows");
+    ALPHA_ROWS.forEach((row, rIdx) => {
+      const div = document.createElement("div");
+      div.className = "alpha-row";
+      row.forEach((cfg, cIdx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `key ${cfg.cls || ""}`.trim();
+        btn.dataset.code = cfg.code;
+        const ratio = (cIdx / Math.max(1, row.length - 1)) * 0.7 + (rIdx / 5) * 0.3;
+        const hue = 195 + ratio * 105; // голубой -> синий -> фиолетовый
+        btn.style.setProperty("--rgb", `hsl(${hue}, 95%, 65%)`);
 
-    const NUM_KEYS = [
-      { code: "NumLock", top: "Num", bottom: "Lock", dual: true },
-      { code: "NumpadDivide", label: "/" },
-      { code: "NumpadMultiply", label: "*" },
-      { code: "NumpadSubtract", label: "-" },
-      { code: "Numpad7", label: "7" },
-      { code: "Numpad8", label: "8" },
-      { code: "Numpad9", label: "9" },
-      { code: "NumpadAdd", label: "+", cls: "num-plus" },
-      { code: "Numpad4", label: "4" },
-      { code: "Numpad5", label: "5" },
-      { code: "Numpad6", label: "6" },
-      { code: "Numpad1", label: "1" },
-      { code: "Numpad2", label: "2" },
-      { code: "Numpad3", label: "3" },
-      { code: "NumpadEnter", label: "Enter", cls: "num-enter" },
-      { code: "Numpad0", label: "0", cls: "num-0" },
-      { code: "NumpadDecimal", label: "." }
-    ];
-
-    function makeKeyEl(cfg) {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = `key ${cfg.cls || ""} ${cfg.dual ? "dual" : ""}`.trim();
-      btn.dataset.code = cfg.code;
-      if (cfg.dual) {
-        btn.innerHTML = `<span>${cfg.top}</span><span>${cfg.bottom}</span>`;
-      } else {
-        btn.textContent = cfg.label;
-      }
-      return btn;
-    }
-
-    const mainRowsEl = document.getElementById("mainRows");
-    MAIN_ROWS.forEach((row) => {
-      const rowEl = document.createElement("div");
-      rowEl.className = "row";
-      row.forEach((cfg) => rowEl.appendChild(makeKeyEl(cfg)));
-      mainRowsEl.appendChild(rowEl);
+        if (cfg.spaceDots) {
+          btn.innerHTML = '<span class="space-dots"></span>';
+        } else if (cfg.dots) {
+          btn.innerHTML = `<span>${cfg.label}</span><span class="enter-dots">••••••</span>`;
+        } else {
+          btn.textContent = cfg.label;
+        }
+        div.appendChild(btn);
+      });
+      alphaRowsEl.appendChild(div);
     });
 
-    const navColEl = document.getElementById("navCol");
-    NAV_KEYS.slice(0, 9).forEach((cfg) => navColEl.appendChild(makeKeyEl(cfg)));
-    const arrowWrap = document.createElement("div");
-    arrowWrap.className = "nav-arrows";
+    const navGridEl = document.getElementById("navGrid");
     [
-      { code: "ArrowLeft", label: "<" },
-      { code: "ArrowDown", label: "v" },
-      { code: "ArrowRight", label: ">" }
-    ].forEach((cfg) => arrowWrap.appendChild(makeKeyEl(cfg)));
-    navColEl.appendChild(document.createElement("div"));
-    navColEl.appendChild(makeKeyEl(NAV_KEYS[9]));
-    navColEl.appendChild(document.createElement("div"));
-    navColEl.appendChild(arrowWrap);
+      { code: "Insert", label: "Ins" }, { code: "Home", label: "Home" }, { code: "PageUp", label: "PgUp" },
+      { code: "Delete", label: "Del" }, { code: "End", label: "End" }, { code: "PageDown", label: "PgDn" }
+    ].forEach((cfg) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "key shade";
+      btn.dataset.code = cfg.code;
+      btn.style.setProperty("--rgb", "#c084fc");
+      btn.textContent = cfg.label;
+      navGridEl.appendChild(btn);
+    });
+    const spacer = document.createElement("div");
+    spacer.className = "arrow-spacer";
+    spacer.style.gridColumn = "1 / -1";
+    navGridEl.appendChild(spacer);
 
-    const numColEl = document.getElementById("numCol");
-    NUM_KEYS.forEach((cfg) => numColEl.appendChild(makeKeyEl(cfg)));
-
-    // 3. Громкий синтезатор свитчей
+    // Реалистичный синтез звука свитчей (шумовой импульс + резонанс корпуса + upstroke)
     const switchSelect = document.getElementById("switchSelect");
+    const volumeSlider = document.getElementById("volumeSlider");
     let audioCtx = null;
-    let masterGain = null;
+    let noiseBuffer = null;
 
     function ensureAudio() {
       if (!audioCtx) {
         const Ctx = window.AudioContext || window.webkitAudioContext;
         audioCtx = new Ctx();
-        masterGain = audioCtx.createGain();
-        masterGain.gain.value = 2.4; // усиленная громкость
-        masterGain.connect(audioCtx.destination);
+        const len = audioCtx.sampleRate * 0.25;
+        noiseBuffer = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+        const data = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
       }
-      if (audioCtx.state === "suspended") {
-        audioCtx.resume();
-      }
+      if (audioCtx.state === "suspended") audioCtx.resume();
     }
 
-    function playTone(type, freqStart, freqEnd, gainPeak, duration, delay = 0) {
-      const now = audioCtx.currentTime + delay;
+    function playNoiseBurst(centerFreq, q, gainVal, dur, delay = 0, type = "bandpass") {
+      const t = audioCtx.currentTime + delay;
+      const src = audioCtx.createBufferSource();
+      src.buffer = noiseBuffer;
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = type;
+      filter.frequency.setValueAtTime(centerFreq, t);
+      filter.Q.setValueAtTime(q, t);
+
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.linearRampToValueAtTime(gainVal, t + 0.002);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+
+      src.connect(filter).connect(gain).connect(audioCtx.destination);
+      src.start(t);
+      src.stop(t + dur + 0.01);
+    }
+
+    function playBodyThump(freq, dur, gainVal, delay = 0) {
+      const t = audioCtx.currentTime + delay;
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(freqStart, now);
-      osc.frequency.exponentialRampToValueAtTime(Math.max(30, freqEnd), now + duration);
-      gain.gain.setValueAtTime(gainPeak, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-      osc.connect(gain).connect(masterGain);
-      osc.start(now);
-      osc.stop(now + duration + 0.01);
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, t);
+      osc.frequency.exponentialRampToValueAtTime(freq * 0.42, t + dur);
+      gain.gain.setValueAtTime(gainVal, t);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      osc.connect(gain).connect(audioCtx.destination);
+      osc.start(t);
+      osc.stop(t + dur + 0.01);
     }
 
-    function playSwitchSound(type) {
+    function playSwitchSound(type, isRelease = false) {
       if (type === "silent") return;
       ensureAudio();
+      const vol = parseFloat(volumeSlider.value) || 1;
+      const jitter = 0.94 + Math.random() * 0.12;
 
-      if (type === "red") {
-        playTone("sine", 340, 105, 0.34, 0.075);
-        playTone("triangle", 820, 260, 0.14, 0.03);
+      if (isRelease) {
+        // Мягкий возврат пружины/кейкапа
+        if (type === "blue") {
+          playNoiseBurst(3400 * jitter, 4.5, 0.25 * vol, 0.018);
+        } else {
+          playNoiseBurst(1600 * jitter, 2.2, 0.12 * vol, 0.022);
+        }
+        return;
+      }
+
+      if (type === "thock") {
+        playBodyThump(165 * jitter, 0.055, 0.55 * vol);
+        playNoiseBurst(720 * jitter, 1.8, 0.48 * vol, 0.032);
+      } else if (type === "red") {
+        playBodyThump(235 * jitter, 0.036, 0.34 * vol);
+        playNoiseBurst(1550 * jitter, 2.0, 0.36 * vol, 0.024);
       } else if (type === "brown") {
-        playTone("triangle", 480, 130, 0.38, 0.07);
-        playTone("square", 1450, 620, 0.12, 0.022);
-      } else if (type === "black") {
-        playTone("sine", 210, 62, 0.45, 0.11);
-        playTone("triangle", 520, 150, 0.18, 0.045);
-      } else if (type === "panda") {
-        playTone("triangle", 640, 170, 0.42, 0.065);
-        playTone("sine", 1180, 390, 0.22, 0.035, 0.006);
-      } else if (type === "creamy") {
-        playTone("sine", 520, 190, 0.36, 0.08);
-        playTone("sine", 920, 440, 0.2, 0.05, 0.01);
+        playBodyThump(215 * jitter, 0.042, 0.4 * vol);
+        playNoiseBurst(1280 * jitter, 2.8, 0.42 * vol, 0.028);
+        playNoiseBurst(2600 * jitter, 5.0, 0.18 * vol, 0.014, 0.004);
+      } else if (type === "blue") {
+        playBodyThump(260 * jitter, 0.03, 0.28 * vol);
+        playNoiseBurst(3800 * jitter, 5.2, 0.65 * vol, 0.022);
+        playNoiseBurst(5200 * jitter, 6.0, 0.42 * vol, 0.016, 0.006);
       } else {
-        // Blue: громкий клики
-        playTone("square", 1900, 560, 0.32, 0.05);
-        playTone("triangle", 3600, 1400, 0.28, 0.03, 0.006);
-        playTone("sine", 260, 90, 0.22, 0.06, 0.015);
+        // Creamy / Marbly
+        playBodyThump(250 * jitter, 0.048, 0.46 * vol);
+        playNoiseBurst(1120 * jitter, 3.4, 0.45 * vol, 0.028);
+        playNoiseBurst(2150 * jitter, 4.2, 0.24 * vol, 0.018, 0.006);
       }
     }
 
@@ -643,7 +752,10 @@
         if (isDown) el.classList.add("tested");
       });
 
-      if (!isDown) return;
+      if (!isDown) {
+        playSwitchSound(switchSelect.value, true);
+        return;
+      }
 
       pressCount += 1;
       testedCodes.add(code);
@@ -655,22 +767,22 @@
       history.unshift(keyLabel || code);
       if (history.length > 10) history.pop();
       historyEl.textContent = "История: " + history.join(" → ");
-      playSwitchSound(switchSelect.value);
+      playSwitchSound(switchSelect.value, false);
     }
 
     window.addEventListener("keydown", (e) => {
       if (["Tab", "Space", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.code)) {
         e.preventDefault();
       }
-      const label = e.key === " " ? "Space" : e.key;
-      setKeyState(e.code, true, label);
+      if (e.repeat) return;
+      setKeyState(e.code, true, e.key === " " ? "Space" : e.key);
     });
 
     window.addEventListener("keyup", (e) => {
       setKeyState(e.code, false, e.key);
     });
 
-    document.getElementById("keyboard").addEventListener("pointerdown", (e) => {
+    document.querySelector(".tkl-stack").addEventListener("pointerdown", (e) => {
       const target = e.target.closest("[data-code]");
       if (!target) return;
       const code = target.dataset.code;
