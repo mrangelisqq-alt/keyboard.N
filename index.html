@@ -11,8 +11,8 @@
       --case-bot: #cfd5dd;
       --cap-light: #f3f5f8;
       --cap-mid: #d3d8e0;
-      --cap-dark: #6d737d;
-      --cap-text: #272b33;
+      --cap-dark: #5e646e;
+      --cap-text: #22262d;
       --accent: #fde047;
       --accent-soft: #fef08a;
     }
@@ -30,7 +30,7 @@
       padding: 20px;
       background:
         radial-gradient(circle at 18% 15%, rgba(254, 240, 138, 0.14), transparent 36%),
-        radial-gradient(circle at 85% 80%, rgba(250, 204, 21, 0.1), transparent 42%),
+        radial-gradient(circle at 85% 80%, rgba(250, 204, 21, 0.11), transparent 42%),
         var(--bg);
       color: var(--accent-soft);
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -45,6 +45,24 @@
       height: 100vh;
       pointer-events: none;
       z-index: 0;
+    }
+
+    .croc-bg {
+      position: fixed;
+      right: -30px;
+      bottom: -24px;
+      width: min(440px, 48vw);
+      height: auto;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.16;
+      filter: grayscale(1) contrast(1.25) drop-shadow(0 0 18px rgba(255, 255, 255, 0.15));
+      animation: crocDrift 9s ease-in-out infinite;
+    }
+
+    @keyframes crocDrift {
+      0%, 100% { transform: translate(0, 0) rotate(-2deg); }
+      50% { transform: translate(-18px, -10px) rotate(1.5deg); }
     }
 
     .neon-title, .topbar, .board-wrap, .log {
@@ -63,18 +81,18 @@
         90deg,
         #fef08a,
         #fde047,
+        #eab308,
+        #ffffff,
+        #fef9c3,
         #facc15,
-        #38bdf8,
-        #c084fc,
-        #f472b6,
         #fef08a
       );
       background-size: 300% 100%;
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      filter: drop-shadow(0 0 12px rgba(254, 240, 138, 0.65))
-              drop-shadow(0 0 28px rgba(250, 204, 21, 0.4));
+      filter: drop-shadow(0 0 12px rgba(254, 240, 138, 0.7))
+              drop-shadow(0 0 28px rgba(250, 204, 21, 0.45));
       animation: neonShift 5s linear infinite;
     }
 
@@ -93,8 +111,8 @@
       gap: 12px;
       padding: 10px 16px;
       border-radius: 14px;
-      background: rgba(18, 16, 10, 0.9);
-      border: 1px solid rgba(254, 240, 138, 0.35);
+      background: rgba(18, 16, 10, 0.92);
+      border: 1px solid rgba(254, 240, 138, 0.42);
       backdrop-filter: blur(8px);
     }
 
@@ -124,8 +142,8 @@
 
     select.ctrl, button.ctrl, input[type="range"].vol {
       border-radius: 999px;
-      border: 1px solid rgba(254, 240, 138, 0.45);
-      background: rgba(250, 204, 21, 0.09);
+      border: 1px solid rgba(254, 240, 138, 0.5);
+      background: rgba(250, 204, 21, 0.12);
       color: var(--accent-soft);
       font-size: 13px;
       cursor: pointer;
@@ -140,9 +158,9 @@
       overflow-x: auto;
       padding: 18px;
       border-radius: 24px;
-      background: rgba(14, 13, 9, 0.88);
-      border: 1px solid rgba(254, 240, 138, 0.28);
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75);
+      background: rgba(14, 13, 9, 0.9);
+      border: 1px solid rgba(254, 240, 138, 0.35);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.78);
     }
 
     .tkl-stack {
@@ -158,8 +176,8 @@
       align-items: center;
       padding: 6px 10px;
       border-radius: 14px;
-      background: rgba(250, 204, 21, 0.05);
-      border: 1px dashed rgba(254, 240, 138, 0.3);
+      background: rgba(250, 204, 21, 0.06);
+      border: 1px dashed rgba(254, 240, 138, 0.36);
     }
 
     .extra-f-label {
@@ -175,21 +193,20 @@
       flex: 1 1 0;
       height: 32px;
       border-radius: 8px;
-      border: 1px solid rgba(254, 240, 138, 0.45);
+      border: 1px solid rgba(254, 240, 138, 0.5);
       background: #17140d;
       color: #fef08a;
       font-size: 11px;
       cursor: pointer;
     }
 
-    .extra-f-row .f-extra-btn.tested { background: rgba(250, 204, 21, 0.24); }
+    .extra-f-row .f-extra-btn.tested { background: rgba(250, 204, 21, 0.28); }
     .extra-f-row .f-extra-btn.active {
       background: #fef08a;
       color: #090804;
       transform: translateY(1px);
     }
 
-    /* Корпус в стиле фото */
     .tkl-case {
       padding: 14px 16px 16px;
       border-radius: 26px;
@@ -219,14 +236,13 @@
       width: 54px;
       height: 44px;
       border-radius: 11px;
-      background: linear-gradient(145deg, #777e8a, #4d535c);
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.25), 0 4px 8px rgba(0, 0, 0, 0.25);
+      background: linear-gradient(145deg, #2d3036, #141518);
+      border: 1px solid rgba(254, 240, 138, 0.55);
+      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.15), 0 4px 8px rgba(0, 0, 0, 0.35);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
       cursor: pointer;
       margin-right: 4px;
     }
@@ -236,7 +252,7 @@
       width: 2px;
       height: 16px;
       border-radius: 2px;
-      background: rgba(255, 255, 255, 0.72);
+      background: #fef08a;
     }
 
     .knob-bars {
@@ -250,7 +266,7 @@
       width: 14px;
       height: 2.5px;
       border-radius: 2px;
-      background: #8e96a3;
+      background: #7c828c;
     }
 
     .f-gap { width: 14px; }
@@ -264,14 +280,30 @@
     .alpha-rows { display: flex; flex-direction: column; gap: 7px; }
     .alpha-row { display: flex; gap: 6px; }
 
+    .nav-area {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 7px;
+    }
+
     .nav-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 7px;
-      align-content: start;
     }
 
-    .arrow-spacer { height: 50px; }
+    .arrow-cluster {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 50px);
+      gap: 7px;
+    }
+
+    .arrow-cluster .key[data-code="ArrowUp"] { grid-column: 2; grid-row: 1; }
+    .arrow-cluster .key[data-code="ArrowLeft"] { grid-column: 1; grid-row: 2; }
+    .arrow-cluster .key[data-code="ArrowDown"] { grid-column: 2; grid-row: 2; }
+    .arrow-cluster .key[data-code="ArrowRight"] { grid-column: 3; grid-row: 2; }
 
     .key {
       position: relative;
@@ -279,7 +311,7 @@
       flex: 1 1 0;
       min-width: 0;
       border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.78);
       background: linear-gradient(180deg, #f8fafc, var(--cap-mid));
       color: var(--cap-text);
       box-shadow:
@@ -291,30 +323,29 @@
       align-items: center;
       justify-content: center;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       transition: transform 0.04s ease, box-shadow 0.04s ease;
       overflow: hidden;
     }
 
     .key.f-key { height: 42px; font-size: 11px; }
-    .key.shade {
-      background: linear-gradient(180deg, #dde2ea, #b6beca);
-    }
+    .key.shade { background: linear-gradient(180deg, #dde2ea, #b6beca); }
     .key.dark-cap {
-      background: linear-gradient(180deg, #79808c, #565c66);
-      color: #f8fafc;
-      box-shadow: 0 4px 0 #373b42, 0 6px 10px rgba(0, 0, 0, 0.35);
+      background: linear-gradient(180deg, #2b2f36, #14161a);
+      color: #fef08a;
+      border-color: rgba(254, 240, 138, 0.45);
+      box-shadow: 0 4px 0 #090a0c, 0 6px 10px rgba(0, 0, 0, 0.4);
     }
 
-    /* Подсветка как на фото: голубой слева, синий центр, фиолетовый справа */
+    /* Чёрно-жёлтая подсветка снизу */
     .key::after {
       content: "";
       position: absolute;
       inset: auto 2px 0 2px;
       height: 6px;
       border-radius: 0 0 9px 9px;
-      background: var(--rgb, #a855f7);
+      background: linear-gradient(90deg, #facc15, #fef08a, #111214);
       opacity: 0.55;
       pointer-events: none;
     }
@@ -322,8 +353,10 @@
     .key.tested::after { opacity: 0.95; height: 8px; }
 
     .key.active {
+      background: linear-gradient(180deg, #fef08a, #facc15);
+      color: #090804;
       transform: translateY(3px);
-      box-shadow: 0 1px 0 #7b8391, 0 0 16px var(--rgb, #a855f7);
+      box-shadow: 0 1px 0 #a16207, 0 0 18px rgba(254, 240, 138, 0.85);
     }
 
     .key.w-15 { flex: 1.5 1 0; }
@@ -332,9 +365,10 @@
     .key.w-225 { flex: 2.25 1 0; }
     .key.space {
       flex: 6.2 1 0;
-      background: linear-gradient(180deg, #7c8491, #555b66);
-      color: #e2e8f0;
-      box-shadow: 0 4px 0 #373b42, 0 6px 10px rgba(0, 0, 0, 0.35);
+      background: linear-gradient(180deg, #2d3138, #121417);
+      color: #fef08a;
+      border-color: rgba(254, 240, 138, 0.45);
+      box-shadow: 0 4px 0 #090a0c, 0 6px 10px rgba(0, 0, 0, 0.4);
     }
 
     .space-dots {
@@ -342,21 +376,21 @@
       height: 10px;
       border-radius: 4px;
       background:
-        radial-gradient(rgba(255, 255, 255, 0.55) 1px, transparent 1.2px) 0 0 / 7px 5px,
-        linear-gradient(90deg, transparent 74%, #2dd4bf 74%, #2dd4bf 82%, #0ea5e9 82%, #0ea5e9 88%, transparent 88%);
+        radial-gradient(rgba(254, 240, 138, 0.7) 1px, transparent 1.2px) 0 0 / 7px 5px,
+        linear-gradient(90deg, transparent 74%, #facc15 74%, #facc15 82%, #fef08a 82%, #fef08a 88%, transparent 88%);
     }
 
     .enter-dots {
       font-size: 9px;
       letter-spacing: 0.14em;
-      opacity: 0.85;
+      opacity: 0.9;
       margin-top: 2px;
     }
 
     .log {
       width: min(1240px, 100%);
       font-size: 13px;
-      opacity: 0.88;
+      opacity: 0.9;
       display: flex;
       justify-content: space-between;
       gap: 12px;
@@ -366,6 +400,15 @@
 </head>
 <body>
   <canvas id="snowCanvas"></canvas>
+
+  <!-- Чёрно-белый крокодил на фоне -->
+  <svg class="croc-bg" viewBox="0 0 640 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M24 148C56 124 94 114 138 116L172 88L188 116L222 86L238 114L276 84L292 114L334 86L348 116L392 92L404 120C445 112 496 105 554 114L616 124L598 142L544 144L568 158L495 162L450 156L415 186L382 186L396 156L244 158L260 188L226 188L204 158L130 162C84 164 46 160 24 148Z" fill="#ffffff" stroke="#000000" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M476 116L492 98L508 117L526 101L538 120" fill="#000000"/>
+    <circle cx="548" cy="123" r="6" fill="#000000"/>
+    <circle cx="550" cy="121" r="2" fill="#ffffff"/>
+    <path d="M120 132H455" stroke="#000000" stroke-width="3" stroke-dasharray="14 10" opacity="0.55"/>
+  </svg>
 
   <h1 class="neon-title">NOOBIN</h1>
 
@@ -412,14 +455,17 @@
         <div class="tkl-body">
           <div class="alpha-rows" id="alphaRows"></div>
           <div></div>
-          <div class="nav-grid" id="navGrid"></div>
+          <div class="nav-area">
+            <div class="nav-grid" id="navGrid"></div>
+            <div class="arrow-cluster" id="arrowCluster"></div>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
   <div class="log">
-    <span>TKL-раскладка в стиле фото + F13–F25 сверху.</span>
+    <span>TKL-раскладка + нормальный блок стрелок + F13–F25.</span>
     <span id="history">История: —</span>
   </div>
 
@@ -512,7 +558,7 @@
       extraFRow.appendChild(b);
     }
 
-    // Сборка TKL как на фото
+    // Сборка TKL
     const fStrip = document.getElementById("fStrip");
     const knob = document.createElement("button");
     knob.type = "button";
@@ -586,8 +632,7 @@
         { code: "KeyZ", label: "Z" }, { code: "KeyX", label: "X" }, { code: "KeyC", label: "C" },
         { code: "KeyV", label: "V" }, { code: "KeyB", label: "B" }, { code: "KeyN", label: "N" },
         { code: "KeyM", label: "M" }, { code: "Comma", label: ", <" }, { code: "Period", label: ". >" },
-        { code: "Slash", label: "/ ?" }, { code: "ShiftRight", label: "Shift", cls: "w-175 shade" },
-        { code: "ArrowUp", label: "↑", cls: "shade" }
+        { code: "Slash", label: "/ ?" }, { code: "ShiftRight", label: "Shift", cls: "w-225 shade" }
       ],
       [
         { code: "ControlLeft", label: "Ctrl", cls: "shade" },
@@ -596,26 +641,19 @@
         { code: "Space", label: "", cls: "space", spaceDots: true },
         { code: "AltRight", label: "Fn", cls: "shade" },
         { code: "ContextMenu", label: "≡", cls: "shade" },
-        { code: "ControlRight", label: "Ctrl", cls: "shade" },
-        { code: "ArrowLeft", label: "←", cls: "shade" },
-        { code: "ArrowDown", label: "↓", cls: "shade" },
-        { code: "ArrowRight", label: "→", cls: "shade" }
+        { code: "ControlRight", label: "Ctrl", cls: "shade" }
       ]
     ];
 
     const alphaRowsEl = document.getElementById("alphaRows");
-    ALPHA_ROWS.forEach((row, rIdx) => {
+    ALPHA_ROWS.forEach((row) => {
       const div = document.createElement("div");
       div.className = "alpha-row";
-      row.forEach((cfg, cIdx) => {
+      row.forEach((cfg) => {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = `key ${cfg.cls || ""}`.trim();
         btn.dataset.code = cfg.code;
-        const ratio = (cIdx / Math.max(1, row.length - 1)) * 0.7 + (rIdx / 5) * 0.3;
-        const hue = 195 + ratio * 105; // голубой -> синий -> фиолетовый
-        btn.style.setProperty("--rgb", `hsl(${hue}, 95%, 65%)`);
-
         if (cfg.spaceDots) {
           btn.innerHTML = '<span class="space-dots"></span>';
         } else if (cfg.dots) {
@@ -637,16 +675,26 @@
       btn.type = "button";
       btn.className = "key shade";
       btn.dataset.code = cfg.code;
-      btn.style.setProperty("--rgb", "#c084fc");
       btn.textContent = cfg.label;
       navGridEl.appendChild(btn);
     });
-    const spacer = document.createElement("div");
-    spacer.className = "arrow-spacer";
-    spacer.style.gridColumn = "1 / -1";
-    navGridEl.appendChild(spacer);
 
-    // Реалистичный синтез звука свитчей (шумовой импульс + резонанс корпуса + upstroke)
+    const arrowClusterEl = document.getElementById("arrowCluster");
+    [
+      { code: "ArrowUp", label: "↑" },
+      { code: "ArrowLeft", label: "←" },
+      { code: "ArrowDown", label: "↓" },
+      { code: "ArrowRight", label: "→" }
+    ].forEach((cfg) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "key shade";
+      btn.dataset.code = cfg.code;
+      btn.textContent = cfg.label;
+      arrowClusterEl.appendChild(btn);
+    });
+
+    // Реалистичный синтез звука свитчей
     const switchSelect = document.getElementById("switchSelect");
     const volumeSlider = document.getElementById("volumeSlider");
     let audioCtx = null;
@@ -664,12 +712,12 @@
       if (audioCtx.state === "suspended") audioCtx.resume();
     }
 
-    function playNoiseBurst(centerFreq, q, gainVal, dur, delay = 0, type = "bandpass") {
+    function playNoiseBurst(centerFreq, q, gainVal, dur, delay = 0) {
       const t = audioCtx.currentTime + delay;
       const src = audioCtx.createBufferSource();
       src.buffer = noiseBuffer;
       const filter = audioCtx.createBiquadFilter();
-      filter.type = type;
+      filter.type = "bandpass";
       filter.frequency.setValueAtTime(centerFreq, t);
       filter.Q.setValueAtTime(q, t);
 
@@ -704,7 +752,6 @@
       const jitter = 0.94 + Math.random() * 0.12;
 
       if (isRelease) {
-        // Мягкий возврат пружины/кейкапа
         if (type === "blue") {
           playNoiseBurst(3400 * jitter, 4.5, 0.25 * vol, 0.018);
         } else {
@@ -728,7 +775,6 @@
         playNoiseBurst(3800 * jitter, 5.2, 0.65 * vol, 0.022);
         playNoiseBurst(5200 * jitter, 6.0, 0.42 * vol, 0.016, 0.006);
       } else {
-        // Creamy / Marbly
         playBodyThump(250 * jitter, 0.048, 0.46 * vol);
         playNoiseBurst(1120 * jitter, 3.4, 0.45 * vol, 0.028);
         playNoiseBurst(2150 * jitter, 4.2, 0.24 * vol, 0.018, 0.006);
