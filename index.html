@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Keyboard Test — Yellow Edition</title>
+  <title>NOOBIN — Keyboard Test</title>
   <style>
     :root {
       --bg: #070705;
@@ -28,7 +28,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 16px;
+      gap: 14px;
       padding: 20px;
       background:
         radial-gradient(circle at 18% 15%, rgba(254, 240, 138, 0.14), transparent 36%),
@@ -49,9 +49,41 @@
       z-index: 0;
     }
 
-    .topbar, .board-wrap, .log {
+    .neon-title, .topbar, .board-wrap, .log {
       position: relative;
       z-index: 1;
+    }
+
+    .neon-title {
+      margin: 0;
+      font-size: clamp(38px, 6vw, 72px);
+      font-weight: 900;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      text-align: center;
+      background: linear-gradient(
+        90deg,
+        #fef08a,
+        #fde047,
+        #facc15,
+        #38bdf8,
+        #c084fc,
+        #f472b6,
+        #fef08a
+      );
+      background-size: 300% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 12px rgba(254, 240, 138, 0.65))
+              drop-shadow(0 0 28px rgba(250, 204, 21, 0.4));
+      animation: neonShift 5s linear infinite;
+    }
+
+    @keyframes neonShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
     }
 
     .topbar {
@@ -152,40 +184,6 @@
       height: 36px;
       border-radius: 9px;
       font-size: 12px;
-    }
-
-    .media-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 2px;
-    }
-
-    .media-group { display: flex; gap: 6px; align-items: center; }
-
-    .pill {
-      height: 34px;
-      min-width: 34px;
-      padding: 0 11px;
-      border-radius: 999px;
-      border: 1.5px solid var(--key-border);
-      background: var(--key-bg);
-      color: var(--key-text);
-      font-size: 12px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: transform 0.06s ease, background 0.1s ease;
-    }
-
-    .pill.tested { background: var(--tested-bg); }
-    .pill.active {
-      background: var(--active-bg);
-      color: var(--active-text);
-      border-color: var(--active-bg);
-      transform: scale(0.95);
     }
 
     .main-grid {
@@ -298,6 +296,8 @@
 <body>
   <canvas id="snowCanvas"></canvas>
 
+  <h1 class="neon-title">NOOBIN</h1>
+
   <div class="topbar">
     <div class="stats">
       <div>Последняя: <strong id="lastKey">—</strong></div>
@@ -309,9 +309,12 @@
       <label class="switch-label">
         Свитчи:
         <select class="ctrl" id="switchSelect">
-          <option value="blue">Синие (Clicky)</option>
-          <option value="red">Красные (Linear)</option>
+          <option value="blue">Синие (Loud Clicky)</option>
+          <option value="red">Красные (Loud Linear)</option>
           <option value="brown">Коричневые (Tactile)</option>
+          <option value="black">Чёрные (Heavy Thock)</option>
+          <option value="panda">Holy Panda (Pop)</option>
+          <option value="creamy">Creamy (Marbly)</option>
           <option value="silent">Без звука</option>
         </select>
       </label>
@@ -323,36 +326,6 @@
     <div class="keyboard" id="keyboard">
       <div class="extra-f-row" id="extraFRow">
         <span class="extra-f-label">Extended F:</span>
-      </div>
-
-      <div class="media-row">
-        <div class="media-group">
-          <button class="pill" data-code="MediaFnVol">Fn + 🔊</button>
-        </div>
-        <div class="media-group">
-          <button class="pill" data-code="AudioVolumeMute" title="Mute">🔇</button>
-          <button class="pill" data-code="AudioVolumeDown" title="Vol -">🔉</button>
-          <button class="pill" data-code="AudioVolumeUp" title="Vol +">🔊</button>
-          <button class="pill" data-code="MediaTrackPrevious" title="Prev">⏮</button>
-          <button class="pill" data-code="MediaStop" title="Stop">⏹</button>
-          <button class="pill" data-code="MediaPlayPause" title="Play/Pause">⏯</button>
-          <button class="pill" data-code="MediaTrackNext" title="Next">⏭</button>
-          <button class="pill" data-code="MediaSelect" title="Music">🎵</button>
-        </div>
-        <div class="media-group">
-          <button class="pill" data-code="BrowserHome">🌐</button>
-          <button class="pill" data-code="BrowserBack">↩</button>
-          <button class="pill" data-code="BrowserForward">↪</button>
-          <button class="pill" data-code="BrowserRefresh">↻</button>
-          <button class="pill" data-code="BrowserStop">⊗</button>
-          <button class="pill" data-code="BrowserSearch">🔍</button>
-          <button class="pill" data-code="BrowserFavorites">☆</button>
-        </div>
-        <div class="media-group">
-          <button class="pill" data-code="LaunchMail">✉</button>
-          <button class="pill" data-code="ZoomToggle">⛶</button>
-          <button class="pill" data-code="LaunchApp2">📁</button>
-        </div>
       </div>
 
       <div class="main-grid">
@@ -376,7 +349,7 @@
   </div>
 
   <script>
-    // 1. Фон: крупные фоновые снежинки + падающие мелкие
+    // 1. Фон: много больших фоновых снежинок + падающие мелкие
     const canvas = document.getElementById("snowCanvas");
     const ctx = canvas.getContext("2d");
     let bigFlakes = [];
@@ -385,16 +358,16 @@
     function resizeSnow() {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
-      bigFlakes = Array.from({ length: 14 }, () => ({
+      bigFlakes = Array.from({ length: 34 }, () => ({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
-        r: 34 + Math.random() * 44,
-        alpha: 0.045 + Math.random() * 0.055,
-        drift: (Math.random() - 0.5) * 0.25,
+        r: 52 + Math.random() * 74,
+        alpha: 0.08 + Math.random() * 0.1,
+        drift: (Math.random() - 0.5) * 0.35,
         rot: Math.random() * Math.PI * 2,
-        vRot: (Math.random() - 0.5) * 0.002
+        vRot: (Math.random() - 0.5) * 0.0025
       }));
-      smallFlakes = Array.from({ length: 115 }, () => ({
+      smallFlakes = Array.from({ length: 120 }, () => ({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
         r: 1.4 + Math.random() * 2.8,
@@ -409,7 +382,7 @@
       ctx.translate(x, y);
       ctx.rotate(rot);
       ctx.strokeStyle = `rgba(254, 240, 138, ${alpha})`;
-      ctx.lineWidth = Math.max(1, radius * 0.045);
+      ctx.lineWidth = Math.max(1.2, radius * 0.045);
       for (let i = 0; i < 6; i++) {
         ctx.beginPath();
         ctx.moveTo(0, 0);
@@ -594,56 +567,62 @@
     const numColEl = document.getElementById("numCol");
     NUM_KEYS.forEach((cfg) => numColEl.appendChild(makeKeyEl(cfg)));
 
-    // 3. Звук свитчей (Blue / Red / Brown / Silent)
+    // 3. Громкий синтезатор свитчей
     const switchSelect = document.getElementById("switchSelect");
     let audioCtx = null;
+    let masterGain = null;
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new Ctx();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 2.4; // усиленная громкость
+        masterGain.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    function playTone(type, freqStart, freqEnd, gainPeak, duration, delay = 0) {
+      const now = audioCtx.currentTime + delay;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freqStart, now);
+      osc.frequency.exponentialRampToValueAtTime(Math.max(30, freqEnd), now + duration);
+      gain.gain.setValueAtTime(gainPeak, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+      osc.connect(gain).connect(masterGain);
+      osc.start(now);
+      osc.stop(now + duration + 0.01);
+    }
 
     function playSwitchSound(type) {
       if (type === "silent") return;
-      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-      const now = audioCtx.currentTime;
-
-      const bodyOsc = audioCtx.createOscillator();
-      const bodyGain = audioCtx.createGain();
+      ensureAudio();
 
       if (type === "red") {
-        bodyOsc.type = "sine";
-        bodyOsc.frequency.setValueAtTime(270, now);
-        bodyOsc.frequency.exponentialRampToValueAtTime(95, now + 0.055);
-        bodyGain.gain.setValueAtTime(0.09, now);
-        bodyGain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
-        bodyOsc.connect(bodyGain).connect(audioCtx.destination);
-        bodyOsc.start(now);
-        bodyOsc.stop(now + 0.065);
+        playTone("sine", 340, 105, 0.34, 0.075);
+        playTone("triangle", 820, 260, 0.14, 0.03);
       } else if (type === "brown") {
-        bodyOsc.type = "triangle";
-        bodyOsc.frequency.setValueAtTime(360, now);
-        bodyOsc.frequency.exponentialRampToValueAtTime(125, now + 0.05);
-        bodyGain.gain.setValueAtTime(0.1, now);
-        bodyGain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
-        bodyOsc.connect(bodyGain).connect(audioCtx.destination);
-        bodyOsc.start(now);
-        bodyOsc.stop(now + 0.06);
+        playTone("triangle", 480, 130, 0.38, 0.07);
+        playTone("square", 1450, 620, 0.12, 0.022);
+      } else if (type === "black") {
+        playTone("sine", 210, 62, 0.45, 0.11);
+        playTone("triangle", 520, 150, 0.18, 0.045);
+      } else if (type === "panda") {
+        playTone("triangle", 640, 170, 0.42, 0.065);
+        playTone("sine", 1180, 390, 0.22, 0.035, 0.006);
+      } else if (type === "creamy") {
+        playTone("sine", 520, 190, 0.36, 0.08);
+        playTone("sine", 920, 440, 0.2, 0.05, 0.01);
       } else {
-        // Blue: щелчок + звонкий клик
-        bodyOsc.type = "square";
-        bodyOsc.frequency.setValueAtTime(1650, now);
-        bodyOsc.frequency.exponentialRampToValueAtTime(520, now + 0.035);
-        bodyGain.gain.setValueAtTime(0.065, now);
-        bodyGain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
-        bodyOsc.connect(bodyGain).connect(audioCtx.destination);
-        bodyOsc.start(now);
-        bodyOsc.stop(now + 0.045);
-
-        const clickOsc = audioCtx.createOscillator();
-        const clickGain = audioCtx.createGain();
-        clickOsc.type = "triangle";
-        clickOsc.frequency.setValueAtTime(3200, now + 0.008);
-        clickGain.gain.setValueAtTime(0.05, now + 0.008);
-        clickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.025);
-        clickOsc.connect(clickGain).connect(audioCtx.destination);
-        clickOsc.start(now + 0.008);
-        clickOsc.stop(now + 0.03);
+        // Blue: громкий клики
+        playTone("square", 1900, 560, 0.32, 0.05);
+        playTone("triangle", 3600, 1400, 0.28, 0.03, 0.006);
+        playTone("sine", 260, 90, 0.22, 0.06, 0.015);
       }
     }
 
