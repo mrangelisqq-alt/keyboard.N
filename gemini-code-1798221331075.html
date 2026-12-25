@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Keyboard Test</title>
+  <style>
+    :root {
+      --bg: #08090c;
+      --panel: #0c0e13;
+      --key-bg: #111319;
+      --key-border: rgba(255, 255, 255, 0.55);
+      --key-text: rgba(255, 255, 255, 0.9);
+      --key-sub: rgba(255, 255, 255, 0.55);
+      --active-bg: #f3f5f8;
+      --active-text: #08090c;
+      --tested-bg: rgba(255, 255, 255, 0.14);
+      --accent: #7dd3fc;
+    }
+
+    * { box-sizing: border-box; user-select: none; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 88% 20%, rgba(255, 220, 160, 0.08), transparent 35%),
+        radial-gradient(circle at 15% 85%, rgba(125, 211, 252, 0.06), transparent 40%),
+        var(--bg);
+      color: var(--key-text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .topbar {
+      width: min(1240px, 100%);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      border-radius: 14px;
+      background: rgba(16, 19, 26, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 14px;
+    }
+
+    .stats strong { color: var(--accent); font-variant-numeric: tabular-nums; }
+
+    .controls { display: flex; gap: 8px; }
+
+    button.ctrl {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--key-text);
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    button.ctrl:hover { background: rgba(255, 255, 255, 0.16); }
+
+    .board-wrap {
+      width: min(1240px, 100%);
+      overflow-x: auto;
+      padding: 18px;
+      border-radius: 22px;
+      background: var(--panel);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+    }
+
+    .keyboard {
+      min-width: 1120px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .media-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .media-group { display: flex; gap: 7px; align-items: center; }
+
+    .pill {
+      height: 34px;
+      min-width: 34px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1.5px solid var(--key-border);
+      background: var(--key-bg);
+      color: var(--key-text);
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.06s ease, background 0.1s ease;
+    }
+
+    .pill.tested { background: var(--tested-bg); }
+    .pill.active {
+      background: var(--active-bg);
+      color: var(--active-text);
+      border-color: var(--active-bg);
+      transform: scale(0.95);
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 12px 156px 12px 212px;
+      gap: 0;
+      align-items: stretch;
+    }
+
+    .rows { display: flex; flex-direction: column; gap: 8px; }
+    .row { display: flex; gap: 8px; }
+
+    .key {
+      position: relative;
+      height: 54px;
+      flex: 1 1 0;
+      min-width: 0;
+      border-radius: 12px;
+      border: 1.5px solid var(--key-border);
+      background: var(--key-bg);
+      color: var(--key-text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      line-height: 1.1;
+      cursor: pointer;
+      transition: transform 0.05s ease, background 0.08s ease;
+    }
+
+    .key.dual span { display: block; font-size: 11px; }
+    .key.dual span:last-child { color: var(--key-sub); margin-top: 2px; }
+
+    .key.w-15 { flex: 1.5 1 0; }
+    .key.w-175 { flex: 1.75 1 0; }
+    .key.w-2 { flex: 2 1 0; }
+    .key.w-225 { flex: 2.25 1 0; }
+    .key.space { flex: 5.4 1 0; }
+
+    .key.tested { background: var(--tested-bg); }
+    .key.active {
+      background: var(--active-bg);
+      color: var(--active-text);
+      border-color: var(--active-bg);
+      transform: translateY(2px);
+    }
+    .key.active span { color: inherit !important; }
+
+    .nav-col, .num-col {
+      display: grid;
+      gap: 8px;
+    }
+
+    .nav-col {
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(6, 54px);
+    }
+
+    .num-col {
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(6, 54px);
+    }
+
+    .num-plus { grid-row: span 2; height: auto; }
+    .num-enter { grid-row: span 2; height: auto; }
+    .num-0 { grid-column: span 2; width: auto; }
+
+    .nav-arrows {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .nav-arrows .key { flex: 0 0 48px; height: 48px; border-radius: 11px; }
+
+    .bottom-toggles {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .toggle-pill {
+      height: 36px;
+      border: 1.5px solid var(--key-border);
+      background: var(--key-bg);
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .toggle-pill.wide { width: 88px; }
+    .toggle-pill.narrow { width: 24px; }
+    .toggle-pill.active { background: var(--active-bg); }
+
+    .log {
+      width: min(1240px, 100%);
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.72);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="stats">
+      <div>Последняя: <strong id="lastKey">—</strong></div>
+      <div>Code: <strong id="lastCode">—</strong></div>
+      <div>Нажатий: <strong id="pressCount">0</strong></div>
+      <div>Проверено клавиш: <strong id="testedCount">0</strong></div>
+    </div>
+    <div class="controls">
+      <button class="ctrl" id="resetBtn" type="button">Сбросить подсветку</button>
+      <button class="ctrl" id="soundBtn" type="button">Звук: выкл</button>
+    </div>
+  </div>
+
+  <div class="board-wrap">
+    <div class="keyboard" id="keyboard">
+      <div class="media-row">
+        <div class="media-group">
+          <button class="pill" data-code="MediaFnVol">Fn + 🔊</button>
+        </div>
+        <div class="media-group">
+          <button class="pill" data-code="AudioVolumeMute" title="Mute">🔇</button>
+          <button class="pill" data-code="AudioVolumeDown" title="Vol -">🔉</button>
+          <button class="pill" data-code="AudioVolumeUp" title="Vol +">🔊</button>
+          <button class="pill" data-code="MediaTrackPrevious" title="Prev">⏮</button>
+          <button class="pill" data-code="MediaStop" title="Stop">⏹</button>
+          <button class="pill" data-code="MediaPlayPause" title="Play/Pause">⏯</button>
+          <button class="pill" data-code="MediaTrackNext" title="Next">⏭</button>
+          <button class="pill" data-code="MediaSelect" title="Music">🎵</button>
+        </div>
+        <div class="media-group">
+          <button class="pill" data-code="BrowserHome">🌐</button>
+          <button class="pill" data-code="BrowserBack">↩</button>
+          <button class="pill" data-code="BrowserForward">↪</button>
+          <button class="pill" data-code="BrowserRefresh">↻</button>
+          <button class="pill" data-code="BrowserStop">⊗</button>
+          <button class="pill" data-code="BrowserSearch">🔍</button>
+          <button class="pill" data-code="BrowserFavorites">☆</button>
+        </div>
+        <div class="media-group">
+          <button class="pill" data-code="LaunchMail">✉</button>
+          <button class="pill" data-code="ZoomToggle">⛶</button>
+          <button class="pill" data-code="LaunchApp2">📁</button>
+        </div>
+      </div>
+
+      <div class="main-grid">
+        <div class="rows" id="mainRows"></div>
+        <div></div>
+        <div class="nav-col" id="navCol"></div>
+        <div></div>
+        <div class="num-col" id="numCol"></div>
+      </div>
+
+      <div class="bottom-toggles">
+        <button class="toggle-pill wide" data-code="ToggleLeft" type="button"></button>
+        <button class="toggle-pill narrow" data-code="ToggleRight" type="button"></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="log">
+    <span>Совет: нажмите любую клавишу на клавиатуре или кликните по ней мышью.</span>
+    <span id="history">История: —</span>
+  </div>
+
+  <script>
+    const MAIN_ROWS = [
+      [
+        { code: "Escape", label: "Esc" },
+        { code: "F1", label: "F1" }, { code: "F2", label: "F2" }, { code: "F3", label: "F3" }, { code: "F4", label: "F4" },
+        { code: "F5", label: "F5" }, { code: "F6", label: "F6" }, { code: "F7", label: "F7" }, { code: "F8", label: "F8" },
+        { code: "F9", label: "F9" }, { code: "F10", label: "F10" }, { code: "F11", label: "F11" }, { code: "F12", label: "F12" }
+      ],
+      [
+        { code: "Backquote", top: "~", bottom: "`", dual: true },
+        { code: "Digit1", label: "1" }, { code: "Digit2", label: "2" }, { code: "Digit3", label: "3" },
+        { code: "Digit4", label: "4" }, { code: "Digit5", label: "5" }, { code: "Digit6", label: "6" },
+        { code: "Digit7", label: "7" }, { code: "Digit8", label: "8" }, { code: "Digit9", label: "9" },
+        { code: "Digit0", label: "0" },
+        { code: "Minus", top: "_", bottom: "-", dual: true },
+        { code: "Equal", top: "+", bottom: "=", dual: true },
+        { code: "Backspace", label: "Backspace", cls: "w-2" }
+      ],
+      [
+        { code: "Tab", label: "Tab", cls: "w-15" },
+        { code: "KeyQ", label: "Q" }, { code: "KeyW", label: "W" }, { code: "KeyE", label: "E" },
+        { code: "KeyR", label: "R" }, { code: "KeyT", label: "T" }, { code: "KeyY", label: "Y" },
+        { code: "KeyU", label: "U" }, { code: "KeyI", label: "I" }, { code: "KeyO", label: "O" },
+        { code: "KeyP", label: "P" },
+        { code: "BracketLeft", top: "{", bottom: "[", dual: true },
+        { code: "BracketRight", top: "}", bottom: "]", dual: true },
+        { code: "Backslash", top: "|", bottom: "\\", dual: true, cls: "w-15" }
+      ],
+      [
+        { code: "CapsLock", label: "Caps", cls: "w-175" },
+        { code: "KeyA", label: "A" }, { code: "KeyS", label: "S" }, { code: "KeyD", label: "D" },
+        { code: "KeyF", label: "F" }, { code: "KeyG", label: "G" }, { code: "KeyH", label: "H" },
+        { code: "KeyJ", label: "J" }, { code: "KeyK", label: "K" }, { code: "KeyL", label: "L" },
+        { code: "Semicolon", top: ":", bottom: ";", dual: true },
+        { code: "Quote", top: "\"", bottom: "'", dual: true },
+        { code: "Enter", label: "Enter", cls: "w-225" }
+      ],
+      [
+        { code: "ShiftLeft", label: "Shift", cls: "w-225" },
+        { code: "KeyZ", label: "Z" }, { code: "KeyX", label: "X" }, { code: "KeyC", label: "C" },
+        { code: "KeyV", label: "V" }, { code: "KeyB", label: "B" }, { code: "KeyN", label: "N" },
+        { code: "KeyM", label: "M" },
+        { code: "Comma", top: "<", bottom: ",", dual: true },
+        { code: "Period", top: ">", bottom: ".", dual: true },
+        { code: "Slash", top: "?", bottom: "/", dual: true },
+        { code: "ShiftRight", label: "Shift", cls: "w-225" }
+      ],
+      [
+        { code: "ControlLeft", label: "Ctrl" },
+        { code: "MetaLeft", label: "⊞" },
+        { code: "AltLeft", label: "Alt" },
+        { code: "Space", label: "", cls: "space" },
+        { code: "AltRight", label: "Alt" },
+        { code: "ContextMenu", label: "☰" },
+        { code: "ControlRight", label: "Ctrl" }
+      ]
+    ];
+
+    const NAV_KEYS = [
+      { code: "PrintScreen", top: "Prt", bottom: "Sc", dual: true },
+      { code: "ScrollLock", top: "Scr", bottom: "Lk", dual: true },
+      { code: "Pause", label: "Pause" },
+      { code: "PageUp", top: "Pg", bottom: "Up", dual: true },
+      { code: "Home", label: "Home" },
+      { code: "End", label: "End" },
+      { code: "PageDown", top: "Pg", bottom: "Dn", dual: true },
+      { code: "Insert", label: "Ins" },
+      { code: "Delete", label: "Del" },
+      { code: "ArrowUp", label: "^" }
+    ];
+
+    const NUM_KEYS = [
+      { code: "NumLock", top: "Num", bottom: "Lock", dual: true },
+      { code: "NumpadDivide", label: "/" },
+      { code: "NumpadMultiply", label: "*" },
+      { code: "NumpadSubtract", label: "-" },
+      { code: "Numpad7", label: "7" },
+      { code: "Numpad8", label: "8" },
+      { code: "Numpad9", label: "9" },
+      { code: "NumpadAdd", label: "+", cls: "num-plus" },
+      { code: "Numpad4", label: "4" },
+      { code: "Numpad5", label: "5" },
+      { code: "Numpad6", label: "6" },
+      { code: "Numpad1", label: "1" },
+      { code: "Numpad2", label: "2" },
+      { code: "Numpad3", label: "3" },
+      { code: "NumpadEnter", label: "Enter", cls: "num-enter" },
+      { code: "Numpad0", label: "0", cls: "num-0" },
+      { code: "NumpadDecimal", label: "." }
+    ];
+
+    function makeKeyEl(cfg) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `key ${cfg.cls || ""} ${cfg.dual ? "dual" : ""}`.trim();
+      btn.dataset.code = cfg.code;
+      if (cfg.dual) {
+        btn.innerHTML = `<span>${cfg.top}</span><span>${cfg.bottom}</span>`;
+      } else {
+        btn.textContent = cfg.label;
+      }
+      return btn;
+    }
+
+    const mainRowsEl = document.getElementById("mainRows");
+    MAIN_ROWS.forEach((row) => {
+      const rowEl = document.createElement("div");
+      rowEl.className = "row";
+      row.forEach((cfg) => rowEl.appendChild(makeKeyEl(cfg)));
+      mainRowsEl.appendChild(rowEl);
+    });
+
+    const navColEl = document.getElementById("navCol");
+    NAV_KEYS.slice(0, 9).forEach((cfg) => navColEl.appendChild(makeKeyEl(cfg)));
+    const arrowWrap = document.createElement("div");
+    arrowWrap.className = "nav-arrows";
+    [
+      { code: "ArrowLeft", label: "<" },
+      { code: "ArrowDown", label: "v" },
+      { code: "ArrowRight", label: ">" }
+    ].forEach((cfg) => arrowWrap.appendChild(makeKeyEl(cfg)));
+    navColEl.appendChild(document.createElement("div"));
+    navColEl.appendChild(makeKeyEl(NAV_KEYS[9]));
+    navColEl.appendChild(document.createElement("div"));
+    navColEl.appendChild(arrowWrap);
+
+    const numColEl = document.getElementById("numCol");
+    NUM_KEYS.forEach((cfg) => numColEl.appendChild(makeKeyEl(cfg)));
+
+    let pressCount = 0;
+    let soundEnabled = false;
+    let audioCtx = null;
+    const testedCodes = new Set();
+    const history = [];
+
+    const lastKeyEl = document.getElementById("lastKey");
+    const lastCodeEl = document.getElementById("lastCode");
+    const pressCountEl = document.getElementById("pressCount");
+    const testedCountEl = document.getElementById("testedCount");
+    const historyEl = document.getElementById("history");
+
+    function playClick() {
+      if (!soundEnabled) return;
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.value = 540;
+      gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.045);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.05);
+    }
+
+    function setKeyState(code, isDown, keyLabel) {
+      const els = document.querySelectorAll(`[data-code="${CSS.escape(code)}"]`);
+      els.forEach((el) => {
+        el.classList.toggle("active", isDown);
+        if (isDown) el.classList.add("tested");
+      });
+
+      if (!isDown) return;
+
+      pressCount += 1;
+      testedCodes.add(code);
+      lastKeyEl.textContent = keyLabel || code;
+      lastCodeEl.textContent = code;
+      pressCountEl.textContent = String(pressCount);
+      testedCountEl.textContent = String(testedCodes.size);
+
+      history.unshift(keyLabel || code);
+      if (history.length > 10) history.pop();
+      historyEl.textContent = "История: " + history.join(" → ");
+      playClick();
+    }
+
+    window.addEventListener("keydown", (e) => {
+      if (["Tab", "Space", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.code)) {
+        e.preventDefault();
+      }
+      const label = e.key === " " ? "Space" : e.key;
+      setKeyState(e.code, true, label);
+    });
+
+    window.addEventListener("keyup", (e) => {
+      setKeyState(e.code, false, e.key);
+    });
+
+    document.getElementById("keyboard").addEventListener("pointerdown", (e) => {
+      const target = e.target.closest("[data-code]");
+      if (!target) return;
+      const code = target.dataset.code;
+      setKeyState(code, true, target.textContent.trim() || code);
+      const release = () => {
+        setKeyState(code, false, code);
+        window.removeEventListener("pointerup", release);
+      };
+      window.addEventListener("pointerup", release);
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      pressCount = 0;
+      testedCodes.clear();
+      history.length = 0;
+      pressCountEl.textContent = "0";
+      testedCountEl.textContent = "0";
+      lastKeyEl.textContent = "—";
+      lastCodeEl.textContent = "—";
+      historyEl.textContent = "История: —";
+      document.querySelectorAll(".tested, .active").forEach((el) => {
+        el.classList.remove("tested", "active");
+      });
+    });
+
+    const soundBtn = document.getElementById("soundBtn");
+    soundBtn.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      soundBtn.textContent = soundEnabled ? "Звук: вкл" : "Звук: выкл";
+    });
+  </script>
+</body>
+</html>
